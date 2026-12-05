@@ -59,7 +59,8 @@ main{padding:28px max(3vw,16px) 48px;display:flex;flex-direction:column;align-it
 .bd{flex:1;outline:none}
 .bd p{margin:0 0 2mm;text-align:justify}
 .bd .mg{display:flex;flex-wrap:wrap;gap:0 10mm;margin:0 0 1.6mm 4mm}.bd .grp{margin:0}
-.sheet.cpt{font-size:9.4pt;line-height:1.38}.sheet.cpt .bd p{margin-bottom:1.5mm}.sheet.cpt .ft{padding-top:10mm}.sheet.cpt .hd img{width:14mm}.sheet.cpt2{font-size:9pt;line-height:1.34}.sheet.cpt2 .hd{margin-bottom:3mm}.sheet.cpt2 .ft{padding-top:8mm}
+.sheet.medir{width:210mm;max-width:none;min-height:0;padding:10mm 20mm 0;font-size:10pt}.sheet.medir .bar{margin:0 -20mm}
+.sheet.cpt{font-size:9.4pt;line-height:1.38}.sheet.cpt .bd p{margin-bottom:1.5mm}.sheet.cpt .ft{padding-top:10mm}.sheet.cpt .hd img{width:14mm}.sheet.cpt2{font-size:9pt;line-height:1.34}.sheet.cpt3{font-size:8.6pt;line-height:1.3}.sheet.cpt3 .bd p{margin-bottom:1.1mm}.sheet.cpt2 .hd{margin-bottom:3mm}.sheet.cpt2 .ft{padding-top:8mm}
 .bd .gl{font-weight:600;letter-spacing:.04em;color:var(--slate);font-size:9pt;margin-top:.6mm}
 .bd .gi{margin-left:3mm}
 .bd .al{border-left:.8mm solid var(--teal);padding:1.4mm 0 1.4mm 4mm;margin:2.5mm 0 0;background:#f3fafa}
@@ -166,7 +167,7 @@ const DOCS=[
    {p:INTRO_B},{p:MEDS_TXT},
    {meds:[{g:"QUIMIOTERAPIA",i:["1) Docetaxel (por via venosa)","2) Ciclofosfamida (por via venosa)"]}]},
    {p:CICLO(21)},{p:ENF},{p:EFEITOS(false)},{p:CUIDADOS},{alerta:ALERTA},CONTATOS]},
- {id:"ac-pembro",cat:"orient",titulo:"Orientações – Doxorrubicina + Ciclofosfamida + Pembrolizumabe",busca:"ac pembrolizumabe keynote 522 imunoterapia",rev:"05/12/2026",compacto:1,corpo:[
+ {id:"ac-pembro",cat:"orient",titulo:"Orientações – Doxorrubicina + Ciclofosfamida + Pembrolizumabe",busca:"ac pembrolizumabe keynote 522 imunoterapia",rev:"05/12/2026",corpo:[
    {p:INTRO_A},{p:MEDS_TXT},
    {meds:[{g:"QUIMIOTERAPIA",i:["1) Doxorrubicina (por via venosa)","2) Ciclofosfamida (por via venosa)"]},{g:"IMUNOTERAPIA",i:["3) Pembrolizumabe (por via venosa)"]}]},
    {p:CICLO(21)},{p:EFEITOS(true)},{p:IMUNO,nv:1},{p:CUIDADOS},{alerta:ALERTA_IO},CONTATOS]}
@@ -211,13 +212,13 @@ DOCS.push(
    {p:INTRO_B},{p:MEDS_TXT},
    {meds:[{g:"QUIMIOTERAPIA",i:["1) Carboplatina (por via venosa)","2) Paclitaxel (por via venosa)","3) Doxorrubicina (por via venosa)","4) Ciclofosfamida (por via venosa)"]},{g:"IMUNOTERAPIA",i:["5) Pembrolizumabe (por via venosa)"]}]},
    {p:"O tratamento é feito em duas etapas. Na 1ª etapa (12 semanas), a carboplatina e o paclitaxel são aplicados semanalmente, e o pembrolizumabe a cada 21 dias. Na 2ª etapa (4 ciclos), a doxorrubicina e a ciclofosfamida são aplicadas a cada 21 dias, mantendo o pembrolizumabe a cada 21 dias. Após a cirurgia, o pembrolizumabe pode ser continuado, conforme orientação médica. "+CONSULTA3,nv:1},
-   {p:ENF},{p:EFEITOS(true)},{p:IMUNO,nv:1},{p:CUIDADOS},{alerta:ALERTA_IO},CONTATOS],2),
+   {p:ENF},{p:EFEITOS(true)},{p:IMUNO,nv:1},{p:CUIDADOS},{alerta:ALERTA_IO},CONTATOS]),
  RASC("tdxd","Orientações – Trastuzumabe deruxtecana seguido de THP","t-dxd tdxd trastuzumabe deruxtecana enhertu destiny breast 11 db-11 thp pertuzumabe",[
    {p:INTRO_B},{p:MEDS_TXT},
    {meds:[{g:"1ª ETAPA – TERAPIA-ALVO",i:["1) Trastuzumabe deruxtecana (por via venosa)"]},{g:"2ª ETAPA – QUIMIOTERAPIA E TERAPIA-ALVO",i:["2) Paclitaxel (por via venosa)","3) Trastuzumabe (por via venosa)","4) Pertuzumabe (por via venosa)"]}]},
    {p:"Na 1ª etapa, o trastuzumabe deruxtecana é aplicado a cada 21 dias, por 4 ciclos. Na 2ª etapa, o paclitaxel é aplicado semanalmente por 12 semanas, e o trastuzumabe e o pertuzumabe a cada 21 dias. "+CONSULTA3,nv:1},
    {p:ENF},{p:EFEITOS(false)},
-   {p:"O trastuzumabe deruxtecana pode causar náuseas importantes: use os remédios contra enjoo exatamente como prescritos. Raramente, pode causar inflamação nos pulmões: comunique logo tosse nova, falta de ar ou febre. "+ECO,nv:1},...FIM],1),
+   {p:"O trastuzumabe deruxtecana pode causar náuseas importantes: use os remédios contra enjoo exatamente como prescritos. Raramente, pode causar inflamação nos pulmões: comunique logo tosse nova, falta de ar ou febre. "+ECO,nv:1},...FIM]),
  RASC("tchp","Orientações – TCHP (Docetaxel + Carboplatina + Trastuzumabe + Pertuzumabe)","tchp docetaxel carboplatina trastuzumabe pertuzumabe her2",[
    {p:INTRO_B},{p:MEDS_TXT},
    {meds:[{g:"QUIMIOTERAPIA",i:["1) Docetaxel (por via venosa)","2) Carboplatina (por via venosa)"]},{g:"TERAPIA-ALVO",i:["3) Trastuzumabe (por via venosa)","4) Pertuzumabe (por via venosa)"]}]},
@@ -229,6 +230,44 @@ DOCS.push(
    {p:"O paclitaxel é aplicado semanalmente, e o trastuzumabe e o pertuzumabe a cada 21 dias. "+CONSULTA3,nv:1},
    {p:ENF},{p:EFEITOS(false)},{p:ECO,nv:1},...FIM])
 );
+
+/* ---------- EFEITOS COLATERAIS INDIVIDUALIZADOS POR ESQUEMA (rascunho 05/12/2026) ---------- */
+const EF=l=>"Os efeitos colaterais principais foram explicados durante a consulta, e podem variar muito. Lembrando que os mais comuns são: "+l+". Siga sempre as orientações de medicamentos fornecidas na receita médica. Qualquer procedimento cirúrgico deve ser previamente comunicado à equipe médica.";
+const MENS=" e alteração ou interrupção da menstruação";
+const L_AC="fraqueza, queda de cabelo (geralmente completa, a partir da 2ª ou 3ª semana), alteração na contagem de células sanguíneas e em outros exames laboratoriais, náuseas e vômitos, alteração do apetite e paladar, aftas (mucosite), alterações no hábito intestinal (prisão de ventre ou diarreia)"+MENS;
+const AT_AC="A doxorrubicina tem cor vermelha e pode deixar a urina avermelhada por 1 a 2 dias após a aplicação, o que é esperado. Ela também pode afetar o coração; por isso, o ecocardiograma é feito antes do tratamento. A ciclofosfamida pode irritar a bexiga: beba bastante líquido e urine com frequência no dia da aplicação e no seguinte. O risco de infecção é maior entre 7 e 14 dias após cada aplicação.";
+const AT_GCSF=" Neste esquema a cada 14 dias, é usada uma injeção que estimula a produção das células de defesa (conforme a receita); ela pode causar dor nos ossos por alguns dias.";
+const L_PACLI="fraqueza, queda de cabelo, alteração na contagem de células sanguíneas e em outros exames laboratoriais, dormência ou formigamento nas mãos e pés, alterações nas unhas, dores musculares e articulares, alteração do paladar, náuseas (geralmente leves) e alterações no hábito intestinal (prisão de ventre ou diarreia)";
+const AT_NEURO="O efeito que mais merece atenção com o paclitaxel é a neuropatia: formigamento, dormência ou sensação de queimação nas mãos e nos pés, que costuma aumentar ao longo das semanas. Avise a equipe sempre que surgir ou piorar, principalmente se atrapalhar tarefas como abotoar roupas, escrever, segurar objetos ou caminhar: a dose pode precisar ser ajustada para evitar que o sintoma se torne permanente. Durante a infusão podem ocorrer reações alérgicas (calor, vermelhidão no rosto, falta de ar, aperto no peito); por isso são feitas medicações antes da aplicação, e a enfermagem acompanha você durante todo o procedimento.";
+const AT_NEURO_C="Com o paclitaxel, o efeito que mais merece atenção é a neuropatia (formigamento, dormência ou queimação nas mãos e nos pés), que costuma aumentar ao longo das semanas: avise sempre que surgir ou piorar, principalmente se atrapalhar tarefas do dia a dia, pois a dose pode precisar ser ajustada.";
+const AT_HER2=" O trastuzumabe pode afetar o funcionamento do coração; por isso serão feitos ecocardiogramas periódicos. Avise se tiver falta de ar, inchaço nas pernas ou palpitações. Na primeira aplicação podem ocorrer febre e calafrios, geralmente leves.";
+const AT_PERT=" O pertuzumabe causa diarreia com frequência: siga a receita e avise a equipe se ela for intensa ou persistente.";
+const AT_DOCE="O docetaxel pode causar retenção de líquido (inchaço nas pernas), alterações nas unhas e lacrimejamento; o corticoide prescrito antes e depois da aplicação ajuda a prevenir esses efeitos, então tome-o exatamente como na receita. Mantenha as unhas curtas e hidratadas.";
+const AT_INF=" O risco de infecção é maior entre 7 e 14 dias após cada aplicação.";
+const L_CP="fraqueza, queda de cabelo, alteração na contagem de células sanguíneas (glóbulos brancos, hemoglobina e plaquetas) e em outros exames laboratoriais, dormência ou formigamento nas mãos e pés, náuseas e vômitos, alteração do paladar, dores musculares e articulares, alterações nas unhas e alterações no hábito intestinal (prisão de ventre ou diarreia)";
+const AT_CP="A combinação reduz com frequência as células do sangue; por isso os exames são feitos com frequência e, às vezes, uma aplicação precisa ser adiada ou ter a dose ajustada. "+AT_NEURO_C+" Reações alérgicas podem ocorrer durante a infusão; avise a enfermagem imediatamente se sentir calor, coceira, falta de ar ou aperto no peito.";
+const L_GEM=n=>"fraqueza, náuseas e vômitos"+n+", alteração do apetite e paladar, alteração na contagem de células sanguíneas (principalmente plaquetas e hemoglobina) e em outros exames laboratoriais, febre baixa e sintomas parecidos com gripe no dia seguinte à gencitabina, inchaço, manchas ou vermelhidão na pele, alterações no hábito intestinal (prisão de ventre ou diarreia) e queda de cabelo (geralmente leve)";
+const AT_CIS="A cisplatina exige boa hidratação: além do soro feito no dia da aplicação, beba bastante líquido nos dias seguintes. Avise a equipe se notar diminuição da urina, zumbido ou perda de audição, ou formigamento nas mãos e nos pés. Tome os remédios contra enjoo exatamente como prescritos, inclusive nos dias seguintes à aplicação. A queda de plaquetas e hemoglobina pode fazer com que a aplicação do dia 8 precise ser adiada.";
+const AT_CG="A combinação reduz com frequência as plaquetas e a hemoglobina; por isso os exames de sangue são feitos com frequência, e a aplicação do dia 8 pode precisar ser adiada ou ter a dose ajustada. A febre baixa no dia seguinte à gencitabina costuma ser passageira, mas febre acima de 37,8 °C deve sempre ser comunicada.";
+const L_TCHP="diarreia, fraqueza, queda de cabelo, alteração na contagem de células sanguíneas (incluindo plaquetas) e em outros exames laboratoriais, náuseas e vômitos, alteração do apetite e paladar, aftas (mucosite), inchaço, alterações nas unhas, lacrimejamento, ressecamento e vermelhidão na pele e dormência nas mãos e pés";
+const L_TC="fraqueza, queda de cabelo, alteração na contagem de células sanguíneas e em outros exames laboratoriais, dores musculares e articulares (mais comuns nos 2 a 5 dias após a aplicação), inchaço, alterações nas unhas, lacrimejamento, aftas (mucosite), alteração do paladar, náuseas, alterações no hábito intestinal (prisão de ventre ou diarreia)"+MENS;
+const L_KN="fraqueza, queda de cabelo, alteração na contagem de células sanguíneas e em outros exames laboratoriais, náuseas e vômitos, alteração do apetite e paladar, aftas (mucosite), dormência ou formigamento nas mãos e pés, alterações no hábito intestinal (prisão de ventre ou diarreia)"+MENS;
+const AT_KN="Na 1ª etapa, o efeito que mais merece atenção é a neuropatia do paclitaxel (formigamento, dormência ou queimação nas mãos e nos pés): avise sempre que surgir ou piorar, pois a dose pode precisar ser ajustada. Na 2ª etapa, a doxorrubicina pode deixar a urina avermelhada por 1 a 2 dias (o que é esperado) e pode afetar o coração, que é avaliado com ecocardiograma.";
+const L_TDXD="náuseas e vômitos (que podem durar alguns dias após a aplicação), fraqueza, queda de cabelo, alteração na contagem de células sanguíneas e em outros exames laboratoriais, alteração do apetite e paladar e alterações no hábito intestinal (prisão de ventre ou diarreia); na 2ª etapa, também dormência ou formigamento nas mãos e pés, alterações nas unhas e diarreia";
+const AT_TDXD="O trastuzumabe deruxtecana pode causar náuseas importantes: use os remédios contra enjoo exatamente como prescritos, inclusive nos dias seguintes. Raramente, pode causar inflamação nos pulmões: comunique logo tosse nova, falta de ar ou febre. Na 2ª etapa, avise se surgir formigamento nas mãos e nos pés (paclitaxel) ou diarreia persistente (pertuzumabe). Durante todo o tratamento serão feitos exames periódicos do coração (ecocardiograma).";
+const EFX={
+ "ac":[L_AC,AT_AC+AT_GCSF],"ac21":[L_AC,AT_AC],"ac-pembro":[L_AC,AT_AC],
+ "pacli":[L_PACLI,AT_NEURO],"pacli-h":[L_PACLI,AT_NEURO_C+AT_HER2],"thp":[L_PACLI+", e diarreia",AT_NEURO_C+AT_PERT+AT_HER2],
+ "tchp":[L_TCHP,"A diarreia é o efeito mais frequente deste esquema: siga a receita e avise a equipe se ela for intensa ou persistente (4 ou mais evacuações por dia além do habitual). "+AT_DOCE+AT_HER2],
+ "tc":[L_TC,AT_DOCE+AT_INF],"kn522":[L_KN,AT_KN],"tdxd":[L_TDXD,AT_TDXD],
+ "cp12":[L_CP,AT_CP],"cp28":[L_CP,AT_CP],"cisgem":[L_GEM(" (que podem durar alguns dias após a aplicação)"),AT_CIS],"carbogem":[L_GEM(""),AT_CG]
+};
+const VELHOS=["A cisplatina exige","Durante o tratamento serão feitos exames periódicos","O trastuzumabe deruxtecana pode causar"];
+for(const d of DOCS){const x=EFX[d.id];if(!x)continue;d.rascunho=true;
+  d.corpo=d.corpo.filter(b=>!(b.p&&VELHOS.some(v=>b.p.startsWith(v))));
+  const i=d.corpo.findIndex(b=>b.p&&b.p.startsWith("Os efeitos colaterais principais"));
+  d.corpo.splice(i,1,{p:EF(x[0]),nv:1},{p:x[1],nv:1});
+}
 {const ORD=["ac","ac21","ac-pembro","kn522","pacli","pacli-h","thp","tchp","tc","tdxd","cp12","cp28","cisgem","carbogem","capealt","cape21"];DOCS.sort((a,b)=>ORD.indexOf(a.id)-ORD.indexOf(b.id))}
 
 /* ================= TELA ================= */
@@ -261,13 +300,21 @@ function render(){
   const d=DOCS.find(x=>x.id===atual);
   $("ttl").textContent=d.titulo;
   $("bd").innerHTML=d.corpo.map(bloco).join("");
-  $("sheet").classList.toggle("cpt",!!d.compacto);$("sheet").classList.toggle("cpt2",d.compacto===2);
+  caber();
   $("rv").textContent=d.rascunho?"RASCUNHO – texto ainda não revisado":"Modelo revisado em "+d.rev;
   $("mcat").textContent=CATS.find(c=>c.id===d.cat).nome;
   $("mrev").textContent=d.rascunho?"Rascunho, aguardando sua revisão":"Última revisão do modelo: "+d.rev;
   aviso(d.rascunho?"Rascunho escrito a partir do seu modelo, ainda não revisado. Os trechos em amarelo são textos novos (o amarelo não sai na impressão).":(d.aviso||""));
   cab();lista();
 }
+function caber(){
+  const sh=$("sheet");sh.classList.remove("cpt","cpt2","cpt3");
+  const pr=document.createElement("div");pr.style.cssText="position:absolute;visibility:hidden;height:296mm";document.body.appendChild(pr);
+  const lim=pr.getBoundingClientRect().height;pr.remove();
+  sh.classList.add("medir");for(const c of ["cpt","cpt2","cpt3"]){if(sh.getBoundingClientRect().height<=lim+1)break;sh.classList.add(c)}sh.classList.remove("medir");
+}
+addEventListener("beforeprint",caber);
+try{document.fonts.ready.then(caber)}catch(e){}
 function cab(){$("pnome").textContent=$("nome").value.trim();$("pdata").textContent=dataExtenso()}
 function aviso(t){const m=$("msg");m.textContent=t;m.classList.toggle("on",!!t)}
 $("list").addEventListener("click",e=>{const b=e.target.closest(".doc");if(!b)return;atual=b.dataset.id;try{localStorage.setItem("pb-doc",atual)}catch(x){}render()});
