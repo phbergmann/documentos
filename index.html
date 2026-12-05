@@ -59,14 +59,14 @@ main{padding:28px max(3vw,16px) 48px;display:flex;flex-direction:column;align-it
 .bd{flex:1;outline:none}
 .bd p{margin:0 0 2mm;text-align:justify}
 .bd .mg{display:flex;flex-wrap:wrap;gap:0 10mm;margin:0 0 1.6mm 4mm}.bd .grp{margin:0}
-.sheet.cpt{font-size:9.4pt;line-height:1.38}.sheet.cpt .bd p{margin-bottom:1.5mm}.sheet.cpt .ft{padding-top:10mm}.sheet.cpt .hd img{width:14mm}
+.sheet.cpt{font-size:9.4pt;line-height:1.38}.sheet.cpt .bd p{margin-bottom:1.5mm}.sheet.cpt .ft{padding-top:10mm}.sheet.cpt .hd img{width:14mm}.sheet.cpt2{font-size:9pt;line-height:1.34}.sheet.cpt2 .hd{margin-bottom:3mm}.sheet.cpt2 .ft{padding-top:8mm}
 .bd .gl{font-weight:600;letter-spacing:.04em;color:var(--slate);font-size:9pt;margin-top:.6mm}
 .bd .gi{margin-left:3mm}
 .bd .al{border-left:.8mm solid var(--teal);padding:1.4mm 0 1.4mm 4mm;margin:2.5mm 0 0;background:#f3fafa}
 .bd .al p{margin:0 0 1mm;text-align:left}
 .bd .al ol{margin:0;padding-left:5mm}
 .bd .ct{margin-top:3.5mm;font-size:8.3pt;line-height:1.35}.bd .ctt{font:500 10pt/1.2 Jost,"Gill Sans","Segoe UI",sans-serif;color:var(--slate);margin-bottom:1.6mm}.bd .ctg{display:grid;grid-template-columns:1fr .9fr 1.45fr;gap:4mm}.bd .ctg b{display:block;font-weight:600;color:var(--slate);margin-bottom:.6mm}
-.bd p.nv{background:#fff3bf;box-shadow:0 0 0 1mm #fff3bf}
+.bd p.nv,.bd li.nv{background:#fff3bf;box-shadow:0 0 0 1mm #fff3bf}
 .bd [contenteditable]:focus,.bd:focus{background:#fffbe6}
 .ft{margin-top:auto;padding-top:13mm;text-align:center}
 .sg{font-size:9pt;color:#3a494c;white-space:nowrap}.sg::before{content:"";display:block;width:80mm;max-width:80%;margin:0 auto 1.6mm;border-top:.25mm solid #3a494c}
@@ -78,7 +78,7 @@ main{padding:28px max(3vw,16px) 48px;display:flex;flex-direction:column;align-it
   @page{size:A4;margin:0}
   html,body{background:#fff!important}
   aside,.meta,.msg{display:none!important}
-  .bd p.nv{background:none;box-shadow:none}
+  .bd p.nv,.bd li.nv{background:none;box-shadow:none}
   .app{display:block}main{padding:0;display:block}
   .sheet{width:210mm;min-height:296mm;max-width:none;box-shadow:none;padding:10mm 20mm 0;font-size:10pt}
   .bar{margin:0 -20mm}
@@ -138,6 +138,8 @@ const ENF="A equipe de enfermagem entrará em contato com você por telefone par
 const EFEITOS=v=>"Os efeitos colaterais principais foram explicados durante a consulta"+(v?", e podem variar muito":"")+". Lembrando que os mais comuns são: fraqueza, queda de cabelo, alteração na contagem de células sanguíneas e em outros exames laboratoriais, náuseas e vômitos, alteração do apetite e paladar, aftas (mucosite), ressecamento da pele, coceira, vermelhidão na pele, dores musculares e articulares, lacrimejamento, inchaço, alterações no hábito intestinal (prisão de ventre ou diarreia), dormência nas mãos e pés. Siga sempre as orientações de medicamentos fornecidas na receita médica. Qualquer procedimento cirúrgico deve ser previamente comunicado à equipe médica.";
 const CUIDADOS="Evite exposição ao sol e utilize sempre filtro solar (fator de proteção > 30). Não deixe de ingerir líquidos ao longo do dia (água, sucos, água de coco). Hidrate bastante a pele. Use escovas de dentes com cerdas macias e mantenha boa higiene oral. Evite consumir alimentos crus e sem garantia de boa higienização.";
 const ALERTA=["Febre (> 37,8 °C)","Sangramento (na urina, gengiva, nariz, fezes ou hematomas e petéquias)","Diarreia intensa"];
+const IMUNO="A imunoterapia pode causar inflamação em diferentes órgãos (por exemplo tireoide, intestino, pulmão, fígado e pele), inclusive meses após o término do tratamento. Comunique à equipe médica qualquer sintoma novo, como diarreia, tosse persistente, falta de ar, manchas na pele, cansaço intenso, muita sede ou urina em excesso.";
+const ALERTA_IO=[...ALERTA,{t:"Falta de ar, tosse persistente ou dor no peito",nv:1},{t:"Pele ou olhos amarelados, ou urina escura",nv:1}];
 const CICLO=d=>"As aplicações são feitas a cada "+d+" dias (esse intervalo entre as aplicações é chamado de ciclo). Você terá sempre uma consulta médica antes de cada início de ciclo, e deverá fazer também um exame laboratorial de sangue (solicitado a cada consulta médica).";
 const CONTATOS={contatos:[
   {t:"1. Dr. Pedro Bergmann",l:["E-mail: phbergmann@gmail.com","Celular e WhatsApp: (21) 98568-5558","(Ligar em caso de emergência médica; mensagens podem não ser vistas imediatamente.)"]},
@@ -164,10 +166,10 @@ const DOCS=[
    {p:INTRO_B},{p:MEDS_TXT},
    {meds:[{g:"QUIMIOTERAPIA",i:["1) Docetaxel (por via venosa)","2) Ciclofosfamida (por via venosa)"]}]},
    {p:CICLO(21)},{p:ENF},{p:EFEITOS(false)},{p:CUIDADOS},{alerta:ALERTA},CONTATOS]},
- {id:"ac-pembro",cat:"orient",titulo:"Orientações – Doxorrubicina + Ciclofosfamida + Pembrolizumabe",busca:"ac pembrolizumabe keynote 522 imunoterapia",rev:"05/12/2026",corpo:[
+ {id:"ac-pembro",cat:"orient",titulo:"Orientações – Doxorrubicina + Ciclofosfamida + Pembrolizumabe",busca:"ac pembrolizumabe keynote 522 imunoterapia",rev:"05/12/2026",compacto:1,corpo:[
    {p:INTRO_A},{p:MEDS_TXT},
    {meds:[{g:"QUIMIOTERAPIA",i:["1) Doxorrubicina (por via venosa)","2) Ciclofosfamida (por via venosa)"]},{g:"IMUNOTERAPIA",i:["3) Pembrolizumabe (por via venosa)"]}]},
-   {p:CICLO(21)},{p:EFEITOS(true)},{p:CUIDADOS},{alerta:ALERTA},CONTATOS]}
+   {p:CICLO(21)},{p:EFEITOS(true)},{p:IMUNO,nv:1},{p:CUIDADOS},{alerta:ALERTA_IO},CONTATOS]}
 ];
 
 /* ---------- RASCUNHOS (05/12/2026) – escritos a partir do modelo do Dr. Pedro; aguardam revisão ---------- */
@@ -175,7 +177,6 @@ const CONSULTA3="Você terá sempre uma consulta médica a cada 3 semanas, e dev
 const CONSULTACICLO="Você terá sempre uma consulta médica antes de cada início de ciclo, e deverá fazer também um exame laboratorial de sangue (solicitado a cada consulta médica).";
 const D18="As aplicações são feitas nos dias 1 e 8, e o ciclo se repete a cada 21 dias. "+CONSULTACICLO;
 const ECO="Durante o tratamento serão feitos exames periódicos do coração (ecocardiograma).";
-const IMUNO="A imunoterapia pode causar inflamação em diferentes órgãos (por exemplo tireoide, intestino, pulmão, fígado e pele), inclusive meses após o término do tratamento. Comunique à equipe médica qualquer sintoma novo, como diarreia, tosse persistente, falta de ar, manchas na pele, cansaço intenso, muita sede ou urina em excesso.";
 const CAPE_EF="Os efeitos colaterais principais foram explicados durante a consulta. Lembrando que os mais comuns são: fraqueza, diarreia, náuseas, aftas (mucosite), alteração na contagem de células sanguíneas e em outros exames laboratoriais, e a síndrome mão-pé (vermelhidão, inchaço, descamação e dor na palma das mãos e na planta dos pés). Siga sempre as orientações de medicamentos fornecidas na receita médica. Qualquer procedimento cirúrgico deve ser previamente comunicado à equipe médica.";
 const CAPE_CUID="Se esquecer uma dose, não dobre a próxima: tome apenas a dose seguinte no horário habitual. Hidrate as mãos e os pés diariamente. Suspenda o medicamento e comunique a equipe médica se tiver diarreia (4 ou mais evacuações por dia além do habitual), feridas na boca que impeçam de comer, ou vermelhidão dolorosa ou bolhas nas mãos e nos pés.";
 const CAPE_MEDS={meds:[{g:"QUIMIOTERAPIA ORAL",i:["1) Capecitabina (comprimidos, por via oral)"]}]};
@@ -210,7 +211,7 @@ DOCS.push(
    {p:INTRO_B},{p:MEDS_TXT},
    {meds:[{g:"QUIMIOTERAPIA",i:["1) Carboplatina (por via venosa)","2) Paclitaxel (por via venosa)","3) Doxorrubicina (por via venosa)","4) Ciclofosfamida (por via venosa)"]},{g:"IMUNOTERAPIA",i:["5) Pembrolizumabe (por via venosa)"]}]},
    {p:"O tratamento é feito em duas etapas. Na 1ª etapa (12 semanas), a carboplatina e o paclitaxel são aplicados semanalmente, e o pembrolizumabe a cada 21 dias. Na 2ª etapa (4 ciclos), a doxorrubicina e a ciclofosfamida são aplicadas a cada 21 dias, mantendo o pembrolizumabe a cada 21 dias. Após a cirurgia, o pembrolizumabe pode ser continuado, conforme orientação médica. "+CONSULTA3,nv:1},
-   {p:ENF},{p:EFEITOS(true)},{p:IMUNO,nv:1},...FIM],1),
+   {p:ENF},{p:EFEITOS(true)},{p:IMUNO,nv:1},{p:CUIDADOS},{alerta:ALERTA_IO},CONTATOS],2),
  RASC("tdxd","Orientações – Trastuzumabe deruxtecana seguido de THP","t-dxd tdxd trastuzumabe deruxtecana enhertu destiny breast 11 db-11 thp pertuzumabe",[
    {p:INTRO_B},{p:MEDS_TXT},
    {meds:[{g:"1ª ETAPA – TERAPIA-ALVO",i:["1) Trastuzumabe deruxtecana (por via venosa)"]},{g:"2ª ETAPA – QUIMIOTERAPIA E TERAPIA-ALVO",i:["2) Paclitaxel (por via venosa)","3) Trastuzumabe (por via venosa)","4) Pertuzumabe (por via venosa)"]}]},
@@ -252,7 +253,7 @@ function lista(){
 function bloco(b){
   if(b.p)return"<p"+(b.nv?' class="nv"':"")+">"+esc(b.p)+"</p>";
   if(b.meds)return'<div class="mg">'+b.meds.map(g=>'<div class="grp"><div class="gl">'+esc(g.g)+"</div>"+g.i.map(x=>'<div class="gi">'+esc(x)+"</div>").join("")+"</div>").join("")+"</div>";
-  if(b.alerta)return'<div class="al"><p>Importante lembrar sinais/sintomas que devem servir como <b>ALERTA</b> (comunicar ao médico e procurar atendimento de emergência):</p><ol>'+b.alerta.map(x=>"<li>"+esc(x)+"</li>").join("")+"</ol></div>";
+  if(b.alerta)return'<div class="al"><p>Importante lembrar sinais/sintomas que devem servir como <b>ALERTA</b> (comunicar ao médico e procurar atendimento de emergência):</p><ol>'+b.alerta.map(x=>typeof x==="string"?"<li>"+esc(x)+"</li>":'<li class="nv">'+esc(x.t)+"</li>").join("")+"</ol></div>";
   if(b.contatos)return'<div class="ct"><div class="ctt">Contatos importantes</div><div class="ctg">'+b.contatos.map(c=>'<div><b>'+esc(c.t)+'</b>'+c.l.map(x=>'<div>'+esc(x)+'</div>').join("")+'</div>').join("")+'</div></div>';
   return"";
 }
@@ -260,7 +261,7 @@ function render(){
   const d=DOCS.find(x=>x.id===atual);
   $("ttl").textContent=d.titulo;
   $("bd").innerHTML=d.corpo.map(bloco).join("");
-  $("sheet").classList.toggle("cpt",!!d.compacto);
+  $("sheet").classList.toggle("cpt",!!d.compacto);$("sheet").classList.toggle("cpt2",d.compacto===2);
   $("rv").textContent=d.rascunho?"RASCUNHO – texto ainda não revisado":"Modelo revisado em "+d.rev;
   $("mcat").textContent=CATS.find(c=>c.id===d.cat).nome;
   $("mrev").textContent=d.rascunho?"Rascunho, aguardando sua revisão":"Última revisão do modelo: "+d.rev;
