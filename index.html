@@ -63,6 +63,8 @@ main{padding:28px max(3vw,16px) 48px;display:flex;flex-direction:column;align-it
 .bd .mg{display:flex;flex-wrap:wrap;gap:0 10mm;margin:0 0 1.6mm 4mm}.bd .grp{margin:0}
 .sheet.medir{width:210mm;max-width:none;min-height:0;padding:10mm 20mm 0;font-size:10pt}.sheet.medir .bar{margin:0 -20mm}
 .sheet.cpt{font-size:9.4pt;line-height:1.38}.sheet.cpt .bd p{margin-bottom:1.5mm}.sheet.cpt .ft{padding-top:10mm}.sheet.cpt .hd img{width:14mm}.sheet.cpt2{font-size:9pt;line-height:1.34}.sheet.cpt3{font-size:8.6pt;line-height:1.3}.sheet.cpt3 .bd p{margin-bottom:1.1mm}.sheet.cpt2 .hd{margin-bottom:3mm}.sheet.cpt2 .ft{padding-top:8mm}
+.bd .kv{margin:1mm 0 5mm;line-height:1.7}.bd .kv b{font-weight:600;color:var(--slate)}.sheet.adm .pt .n{visibility:hidden}.sheet.adm .bd p{text-indent:12mm;line-height:1.75;margin-bottom:3mm}
+#admctl{display:flex;flex-direction:column;gap:10px}#admctl .ck{display:grid;grid-template-columns:1fr 1fr;gap:2px 8px;font-size:14px}#admctl .ck label{display:flex;gap:6px;align-items:center;min-height:30px}
 .bd .gl{font-weight:600;letter-spacing:.04em;color:var(--slate);font-size:9pt;margin-top:.6mm}
 .bd .gi{margin-left:3mm}
 .bd .al{border-left:.8mm solid var(--teal);padding:1.4mm 0 1.4mm 4mm;margin:2.5mm 0 0;background:#f3fafa}
@@ -102,6 +104,7 @@ select{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid
   <div id="rxctl" hidden></div>
   <div><label class="f" for="nome">Nome do paciente</label><input id="nome" type="text" autocomplete="off" placeholder="Nome completo"></div>
   <div><label class="f" for="data">Data</label><input id="data" type="date"></div>
+  <div id="admctl" hidden></div>
   <div class="btns"><button class="b p" id="imp" type="button">Imprimir</button><button class="b" id="cop" type="button">Copiar texto</button></div>
   <div class="msg" id="msg" role="status"></div>
   <p class="note">Dá para ajustar o texto direto na folha antes de imprimir; a alteração vale só para este documento e some ao trocar de modelo.</p>
@@ -480,6 +483,48 @@ for(const o of DOCS.filter(d=>d.cat==="orient").slice())
   d.corpo=d.corpo.map(b=>{const c={...b};delete c.nv;if(c.alerta)c.alerta=c.alerta.map(x=>typeof x==="string"?x:x.t);return c})}
  for(const k in RX){if(k==="sos")RX.sos=RX.sos.map(x=>x.slice(0,2));else RX[k]=RX[k].slice(0,2)}}
 
+
+/* ================= ADMINISTRATIVOS (06/12/2026) =================
+   Cada modelo tem "campos" (preenchidos no painel) e gera(v) que monta o corpo.
+   No Word, os campos vazios viram linhas "____" para preencher à mão. */
+const TRAT=["cirurgia","quimioterapia","radioterapia","hormonioterapia","imunoterapia","terapia-alvo"];
+const ADM_CAMPOS={
+ sexo:{l:"Paciente",t:"sel",o:[["","escolha (para a concordância)"],["f","mulher (a paciente)"],["m","homem (o paciente)"]]},
+ cpf:{l:"CPF (opcional)",t:"text",ph:"000.000.000-00"},
+ diag:{l:"Diagnóstico",t:"text",ph:"ex.: Neoplasia maligna de cólon"},
+ cid:{l:"CID 10",t:"text",ph:"ex.: C18"},
+ estadio:{l:"Estadio (opcional)",t:"text",ph:"ex.: II, IVA"},
+ dtdiag:{l:"Data do diagnóstico",t:"date"},
+ iniMes:{l:"Início do tratamento (sai só mês e ano)",t:"date"},
+ iniData:{l:"Início do tratamento",t:"date"},
+ trat:{l:"Tratamentos já realizados",t:"chk",o:TRAT},
+ status:{l:"Situação atual",t:"sel",o:[["trat","em tratamento oncológico"],["ctrl","em controle oncológico"]]}
+};
+const MES_ADM=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+const _=n=>"_".repeat(n||14);
+const vv=(x,n)=>x&&String(x).trim()?String(x).trim():_(n);
+const dBR=x=>{if(!x)return _(10);const[a,m,d]=x.split("-");return d+"/"+m+"/"+a};
+const mesAno=x=>{if(!x)return _(16);const[a,m]=x.split("-").map(Number);return MES_ADM[m-1]+" de "+a};
+const gen=(v,f,m,amb)=>v.sexo==="f"?f:v.sexo==="m"?m:amb;
+const listaE=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" e "+a[a.length-1];
+const quem=v=>gen(v,"a paciente ","o paciente ","o(a) paciente ")+vv(v.nome,32)+(v.cpf&&v.cpf.trim()?", CPF "+v.cpf.trim()+",":v.word?", CPF "+_(14)+",":"");
+const est=(v,rot)=>v.estadio&&v.estadio.trim()?", "+rot+" "+v.estadio.trim():v.word?", "+rot+" "+_(6):"";
+DOCS.push(
+ {id:"adm-ir",cat:"adm",titulo:"Declaração para isenção de Imposto de Renda",busca:"imposto de renda ir isenção receita federal declaração laudo",rev:"06/12/2026",
+  campos:["sexo","cpf","diag","cid","estadio","dtdiag","iniMes","trat","status"],
+  nota:"Atenção: pela Lei 9.250/95 (art. 30), a Receita Federal exige laudo pericial de serviço médico oficial (União, estado ou município). Esta declaração serve de apoio para esse laudo ou para a fonte pagadora; o paciente precisa ter aposentadoria, reforma ou pensão.",
+  gera:v=>{const t=(v.trat||[]).filter(x=>TRAT.includes(x));return[
+   {kv:[["Objetivo","Solicitação de isenção de Imposto de Renda"],["Diagnóstico",vv(v.diag,30)],["CID 10",vv(v.cid,8)],["Data do diagnóstico",dBR(v.dtdiag)]]},
+   {p:"Declaro, para os devidos fins, que "+quem(v)+" iniciou tratamento nesta clínica em "+mesAno(v.iniMes)+" por "+vv(v.diag,30).replace(/^N/,"n")+" (CID 10 "+vv(v.cid,8)+")"+est(v,"estadio")+", fazendo jus à isenção do Imposto de Renda, em conformidade com o art. 6º, inciso XIV, da Lei nº 7.713, de 22/12/1988, e com o art. 30 da Lei nº 9.250, de 26/12/1995."},
+   {p:"Foi "+gen(v,"submetida","submetido","submetido(a)")+" a "+(t.length?listaE(t):_(24))+". Atualmente "+(v.word?"em tratamento (ou em controle) oncológico":v.status==="ctrl"?"em controle oncológico":"em tratamento oncológico")+", sem previsão de alta."}]}},
+ {id:"adm-fgts",cat:"adm",titulo:"Declaração para saque do FGTS",busca:"fgts pis pasep saque caixa declaração atestado",rev:"06/12/2026",
+  campos:["sexo","diag","cid","estadio","iniData"],
+  nota:"Caixa: a declaração vale por 30 dias e deve ir com cópia do anatomopatológico. O diagnóstico precisa dizer \"neoplasia maligna\". Serve também para o antigo PIS/PASEP, cujo saldo foi transferido para o FGTS em 2020.",
+  gera:v=>[
+   {kv:[["Destino","Caixa Econômica Federal"]]},
+   {p:"Declaro, para os devidos fins, que "+quem({...v,cpf:"",word:false})+" iniciou tratamento nesta clínica em "+dBR(v.iniData)+". "+gen(v,"Apresenta-se sintomática","Apresenta-se sintomático","Apresenta-se sintomático(a)")+" para a seguinte patologia: "+vv(v.diag,30)+" (CID 10 "+vv(v.cid,8)+")"+est(v,"estadio clínico atual")+", fazendo jus à liberação do FGTS, em conformidade com a Lei nº 8.922, de 25/07/1994."}]}
+);
+
 /* ================= TELA ================= */
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -500,10 +545,11 @@ function lista(){
     const cur=DOCS.find(x=>x.id===atual);const aberto=q||(cur&&cur.cat===c.id);
     if(!tot)return'<div class="cat">'+esc(c.nome)+' <em>· em breve</em></div>';
     return'<details'+(aberto?' open':'')+'><summary class="cat">'+esc(c.nome)+' <em>('+tot+')</em></summary>'+
-      (ds.length?'<div class="docs">'+ordSit(ds).map(d=>(d.sub?'<div class="sub">'+esc(d.sub)+'</div>':'')+'<button class="doc" type="button" data-id="'+esc(d.id)+'" aria-current="'+(d.id===atual)+'">'+esc(d.titulo.replace(/^(Orientações|Receita) – /,""))+(d.rascunho?' <small>rascunho</small>':d.aviso?' <small>revisar</small>':"")+'</button>').join("")+'</div>':"")+'</details>';
+      (ds.length?'<div class="docs">'+ordSit(ds).map(d=>(d.sub?'<div class="sub">'+esc(d.sub)+'</div>':'')+'<button class="doc" type="button" data-id="'+esc(d.id)+'" aria-current="'+(d.id===atual)+'">'+esc(d.titulo.replace(/^(Orientações|Receita) – /,"").replace(/^Declaração para /,"").replace(/^./,c=>c.toUpperCase()))+(d.rascunho?' <small>rascunho</small>':d.aviso?' <small>revisar</small>':"")+'</button>').join("")+'</div>':"")+'</details>';
   }).join("")||'<p class="soon">Nenhum modelo encontrado.</p>';
 }
 function bloco(b){
+  if(b.kv)return'<div class="kv">'+b.kv.map(x=>"<div><b>"+esc(x[0])+":</b> "+esc(x[1])+"</div>").join("")+"</div>";
   if(b.p)return"<p"+(b.nv?' class="nv"':"")+">"+esc(b.p)+"</p>";
   if(b.meds)return'<div class="mg">'+b.meds.map(g=>'<div class="grp"><div class="gl">'+esc(g.g)+"</div>"+g.i.map(x=>'<div class="gi">'+esc(x)+"</div>").join("")+"</div>").join("")+"</div>";
   if(b.alerta)return'<div class="al"><p>Importante lembrar sinais/sintomas que devem servir como <b>ALERTA</b> (comunicar ao médico e procurar atendimento de emergência):</p><ol>'+b.alerta.map(x=>typeof x==="string"?"<li>"+esc(x)+"</li>":'<li class="nv">'+esc(x.t)+"</li>").join("")+"</ol></div>";
@@ -516,14 +562,15 @@ function bloco(b){
 function render(){
   const d=DOCS.find(x=>x.id===atual);
   $("ttl").textContent=d.titulo;
-  const corpo=d.cat==="receita"?montaRx({id:d.base}):d.corpo;
+  const corpo=d.cat==="receita"?montaRx({id:d.base}):d.gera?d.gera(Object.assign({nome:$("nome").value},admV)):d.corpo;
+  $("sheet").classList.toggle("adm",!!d.gera);admPainel(d);
   $("bd").innerHTML=corpo.map(bloco).join("");
   rxPainel(d);
   caber();
   $("rv").textContent=d.rascunho?"RASCUNHO – texto ainda não revisado":"Modelo revisado em "+d.rev;
   $("mcat").textContent=CATS.find(c=>c.id===d.cat).nome+(d.cat==="orient"?" · "+(d.sitio||"Mama"):"");
   $("mrev").textContent=d.rascunho?"Rascunho, aguardando sua revisão":"Última revisão do modelo: "+d.rev;
-  aviso(d.rascunho?"Rascunho escrito a partir do seu modelo, ainda não revisado. Os trechos em amarelo são textos novos (o amarelo não sai na impressão).":(d.aviso||""));
+  aviso(d.rascunho?"Rascunho escrito a partir do seu modelo, ainda não revisado. Os trechos em amarelo são textos novos (o amarelo não sai na impressão).":(d.aviso||d.nota||""));
   cab();lista();
 }
 function caber(){
@@ -538,11 +585,20 @@ function rxPainel(d){const el=$("rxctl");if(d.cat!=="receita"){el.hidden=true;re
   el.hidden=false;const t=tierDe(d.base),m=rxModo[d.base]||modoPadrao(d.base);
   el.innerHTML='<label class="f" for="rxm">Antieméticos (potencial emetogênico: '+esc(TIERN[t])+')</label><select id="rxm">'+Object.keys(MODOS).map(k=>'<option value="'+k+'"'+(k===m?" selected":"")+'>'+esc(MODOS[k])+'</option>').join("")+'</select>';
   $("rxm").onchange=e=>{rxModo[d.base]=e.target.value;render()};}
+let admV={trat:[]},admFeito="";
+function admPainel(d){const el=$("admctl");if(!d.gera){el.hidden=true;admFeito="";return}
+  el.hidden=false;if(admFeito===d.id)return;admFeito=d.id;
+  el.innerHTML=d.campos.map(k=>{const c=ADM_CAMPOS[k],v=admV[k]||"";
+    if(c.t==="sel")return'<div><label class="f" for="a-'+k+'">'+esc(c.l)+'</label><select id="a-'+k+'" data-k="'+k+'">'+c.o.map(o=>'<option value="'+o[0]+'"'+(o[0]===v?" selected":"")+'>'+esc(o[1])+'</option>').join("")+'</select></div>';
+    if(c.t==="chk")return'<div><span class="f" style="display:block;font-size:13px;font-weight:600;color:var(--mute)">'+esc(c.l)+'</span><div class="ck">'+c.o.map(o=>'<label><input type="checkbox" data-k="'+k+'" value="'+o+'"'+((admV.trat||[]).includes(o)?" checked":"")+'> '+esc(o)+'</label>').join("")+'</div></div>';
+    return'<div><label class="f" for="a-'+k+'">'+esc(c.l)+'</label><input id="a-'+k+'" data-k="'+k+'" type="'+c.t+'" autocomplete="off" placeholder="'+esc(c.ph||"")+'" value="'+esc(v)+'"></div>'}).join("");}
+$("admctl").addEventListener("input",e=>{const t=e.target,k=t.dataset.k;if(!k)return;
+  if(t.type==="checkbox")admV.trat=[...$("admctl").querySelectorAll('input[type=checkbox]:checked')].map(x=>x.value);else admV[k]=t.value;render()});
 function cab(){$("pnome").textContent=$("nome").value.trim();$("pdata").textContent=dataExtenso()}
 function aviso(t){const m=$("msg");m.textContent=t;m.classList.toggle("on",!!t)}
 $("list").addEventListener("click",e=>{const b=e.target.closest(".doc");if(!b)return;atual=b.dataset.id;try{localStorage.setItem("pb-doc",atual)}catch(x){}render()});
 $("q").addEventListener("input",lista);
-$("nome").addEventListener("input",cab);
+$("nome").addEventListener("input",()=>{if(DOCS.find(x=>x.id===atual).gera)render();else cab()});
 $("data").addEventListener("input",cab);
 const noFrame=(()=>{try{return window.self===window.top}catch(e){return false}})();
 $("imp").addEventListener("click",()=>{
@@ -550,7 +606,7 @@ $("imp").addEventListener("click",()=>{
   try{window.print()}catch(e){}
 });
 function texto(){
-  const linhas=[$("ttl").textContent,"Paciente: "+$("nome").value.trim(),dataExtenso(),""];
+  const linhas=$("sheet").classList.contains("adm")?[$("ttl").textContent,dataExtenso(),""]:[$("ttl").textContent,"Paciente: "+$("nome").value.trim(),dataExtenso(),""];
   for(const el of $("bd").children){
     if(el.classList.contains("mg"))[...el.children].forEach(g=>linhas.push(...[...g.children].map((c,i)=>i?"   "+c.innerText.trim():c.innerText.trim())));
     else if(el.classList.contains("al")){linhas.push("",el.querySelector("p").innerText.trim());[...el.querySelectorAll("li")].forEach((li,i)=>linhas.push((i+1)+") "+li.innerText.trim()))}
