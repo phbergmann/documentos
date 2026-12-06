@@ -32,6 +32,7 @@ input:focus-visible,button:focus-visible,.doc:focus-visible{outline:2px solid va
 summary.cat{cursor:pointer;min-height:36px;display:flex;align-items:center;gap:4px}
 .docs{display:flex;flex-direction:column;gap:2px}
 .doc{all:unset;cursor:pointer;display:flex;justify-content:space-between;gap:8px;padding:9px 10px;border-radius:8px;font-size:15px;line-height:1.3;min-height:44px;align-items:center}
+a.doc{color:inherit;text-decoration:none}.inca{border-top:1px solid var(--line);padding-top:6px}
 .doc:hover{background:var(--hi)}
 .doc[aria-current=true]{background:var(--hi);color:light-dark(#00777c,#7fe3e7);font-weight:600}
 .doc small{color:var(--mute);font-weight:400;font-size:12px;white-space:nowrap;flex:none}
@@ -108,6 +109,13 @@ select{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid
   </div>
   <div><label class="f" for="q">Buscar modelo</label><input id="q" type="search" placeholder="ex.: AC, TC, trastuzumabe" autocomplete="off"></div>
   <nav id="list" aria-label="Modelos"></nav>
+  <details class="inca"><summary class="cat">INCA – Gratuidade de transporte <em>(2)</em></summary>
+    <div class="docs">
+      <a class="doc" href="https://phbergmann.github.io/documentos/gratuidade/vale-social-inca-hc3.pdf" target="_blank" rel="noopener">Vale Social – laudo pré-preenchido <small>PDF</small></a>
+      <a class="doc" href="https://phbergmann.github.io/documentos/gratuidade/riocard-especial-inca-hc3.pdf" target="_blank" rel="noopener">Riocard Especial – laudo pré-preenchido <small>PDF</small></a>
+    </div>
+    <p class="note" style="margin:6px 10px 0">Abra no Chrome para preencher os campos na tela e depois imprima. Já vêm com seus dados e os do HC III.</p>
+  </details>
   <div id="rxctl" hidden></div>
   <div id="admctl" hidden></div>
   <div class="btns"><button class="b p" id="imp" type="button">Imprimir</button><button class="b" id="cop" type="button">Copiar texto</button></div>
