@@ -63,7 +63,9 @@ main{padding:28px max(3vw,16px) 48px;display:flex;flex-direction:column;align-it
 .bd .mg{display:flex;flex-wrap:wrap;gap:0 10mm;margin:0 0 1.6mm 4mm}.bd .grp{margin:0}
 .sheet.medir{width:210mm;max-width:none;min-height:0;padding:10mm 20mm 0;font-size:10pt}.sheet.medir .bar{margin:0 -20mm}
 .sheet.cpt{font-size:9.4pt;line-height:1.38}.sheet.cpt .bd p{margin-bottom:1.5mm}.sheet.cpt .ft{padding-top:10mm}.sheet.cpt .hd img{width:14mm}.sheet.cpt2{font-size:9pt;line-height:1.34}.sheet.cpt3{font-size:8.6pt;line-height:1.3}.sheet.cpt3 .bd p{margin-bottom:1.1mm}.sheet.cpt2 .hd{margin-bottom:3mm}.sheet.cpt2 .ft{padding-top:8mm}
+.bd .sh{font-weight:600;color:var(--slate);letter-spacing:.03em;margin:3.5mm 0 1mm}.bd p.ctp{text-indent:0!important;font-size:8pt;color:#6b7a7b;margin-top:6mm;text-align:left}.sheet.adm.denso .bd p{text-indent:0;line-height:1.45;margin-bottom:1.5mm;white-space:pre-line}.sheet.adm.denso .bd .kv{margin-bottom:2mm;line-height:1.5}
 .bd .kv{margin:1mm 0 5mm;line-height:1.7}.bd .kv b{font-weight:600;color:var(--slate)}.sheet.adm .pt .n{visibility:hidden}.sheet.adm .bd p{text-indent:12mm;line-height:1.75;margin-bottom:3mm}
+#admctl textarea{width:100%;font:inherit;font-size:15px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink);resize:vertical}#admctl input[type=number],#admctl input[type=time]{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink);min-height:44px}
 #admctl{display:flex;flex-direction:column;gap:10px}#admctl .ck{display:grid;grid-template-columns:1fr 1fr;gap:2px 8px;font-size:14px}#admctl .ck label{display:flex;gap:6px;align-items:center;min-height:30px}
 .bd .gl{font-weight:600;letter-spacing:.04em;color:var(--slate);font-size:9pt;margin-top:.6mm}
 .bd .gi{margin-left:3mm}
@@ -525,6 +527,69 @@ DOCS.push(
    {p:"Declaro, para os devidos fins, que "+quem({...v,cpf:"",word:false})+" iniciou tratamento nesta clínica em "+dBR(v.iniData)+". "+gen(v,"Apresenta-se sintomática","Apresenta-se sintomático","Apresenta-se sintomático(a)")+" para a seguinte patologia: "+vv(v.diag,30)+" (CID 10 "+vv(v.cid,8)+")"+est(v,"estadio clínico atual")+", fazendo jus à liberação do FGTS, em conformidade com a Lei nº 8.922, de 25/07/1994."}]}
 );
 
+/* ---------- ADMINISTRATIVOS 2 (06/12/2026): atestados, INSS e relatório para convênio ---------- */
+Object.assign(ADM_CAMPOS,{
+ acomp:{l:"Acompanhante (opcional: gera o atestado em nome dele)",t:"text",ph:"Nome do acompanhante"},
+ motivo:{l:"Motivo do comparecimento",t:"sel",o:[["consulta","consulta médica"],["quimio","sessão de tratamento oncológico"],["exame","realização de exames"]]},
+ hIni:{l:"Das (opcional)",t:"time"},hFim:{l:"Às (opcional)",t:"time"},
+ dias:{l:"Dias de afastamento",t:"number",ph:"ex.: 30"},
+ iniAf:{l:"A partir de",t:"date"},
+ cidok:{l:"O paciente autorizou incluir o CID",t:"one"},
+ tratAtual:{l:"Tratamento atual",t:"area",ph:"ex.: quimioterapia (paclitaxel semanal) desde 10/02/2026"},
+ limita:{l:"Sintomas e limitações (opcional)",t:"area",ph:"ex.: fadiga, neutropenia, neuropatia periférica"},
+ perfil:{l:"Perfil molecular / biomarcadores",t:"area",ph:"ex.: RH negativo, HER2 positivo; PD-L1 CPS 10"},
+ previos:{l:"Tratamentos prévios",t:"area"},
+ atual:{l:"Situação atual",t:"area"},
+ solic:{l:"Solicitação (medicamento, esquema, dose, duração)",t:"area"},
+ justif:{l:"Justificativa",t:"area"},
+ refs:{l:"Referências / diretriz / Rol ANS (opcional)",t:"area"},
+ urg:{l:"Caráter",t:"sel",o:[["el","eletivo"],["urg","urgente"]]}
+});
+const EXT_U=["zero","um","dois","três","quatro","cinco","seis","sete","oito","nove","dez","onze","doze","treze","catorze","quinze","dezesseis","dezessete","dezoito","dezenove"],
+ EXT_D=["","","vinte","trinta","quarenta","cinquenta","sessenta","setenta","oitenta","noventa"],
+ EXT_C=["","cento","duzentos","trezentos","quatrocentos","quinhentos","seiscentos","setecentos","oitocentos","novecentos"];
+const extenso=n=>n<20?EXT_U[n]:n<100?EXT_D[n/10|0]+(n%10?" e "+EXT_U[n%10]:""):n===100?"cem":EXT_C[n/100|0]+(n%100?" e "+extenso(n%100):"");
+const diasTxt=v=>{const n=parseInt(v.dias,10);return n>0&&n<1000?n+" ("+extenso(n)+") dia"+(n>1?"s":""):_(4)+" ( "+_(14)+" ) dias"};
+const CONTATO_PROF={ctt:"Contato profissional: (21) 98568-5558 · phbergmann@gmail.com"};
+const cidTxt=v=>v.cidok?" CID 10: "+vv(v.cid,8)+".":"";
+const sec=(h,x,n)=>[{h},{p:x&&String(x).trim()?String(x).trim():v_linhas(n)}];
+const v_linhas=n=>Array(n||2).fill(_(88)).join("\n");
+DOCS.push(
+ {id:"adm-comp",cat:"adm",titulo:"Atestado de comparecimento",busca:"atestado comparecimento consulta acompanhante declaração horário",rev:"06/12/2026",
+  campos:["sexo","cpf","motivo","hIni","hFim","acomp"],
+  nota:"Pela Resolução CFM 2.382/2024 o atestado deve ter nome e CPF do paciente, data, assinatura com carimbo/CRM e contato profissional (a obrigatoriedade da plataforma Atesta CFM está suspensa pela Justiça; atestado em papel continua válido).",
+  gera:v=>{const mot={consulta:"em consulta médica",quimio:"em sessão de tratamento oncológico",exame:"para realização de exames"}[v.motivo||"consulta"];
+   const hr=v.hIni&&v.hFim?", das "+v.hIni.replace(":","h")+" às "+v.hFim.replace(":","h"):v.word?", das "+_(5)+" às "+_(5):"";
+   const ac=v.acomp&&v.acomp.trim();
+   return[{p:ac?"Atesto, para os devidos fins, que "+ac.trim()+" esteve nesta data acompanhando "+quem({...v,word:false})+" "+mot+hr+".":"Atesto, para os devidos fins, que "+quem(v)+" esteve nesta data "+mot+hr+"."},CONTATO_PROF]}},
+ {id:"adm-afast",cat:"adm",titulo:"Atestado de afastamento",busca:"atestado afastamento trabalho repouso dias licença",rev:"06/12/2026",
+  campos:["sexo","cpf","dias","iniAf","cidok","cid"],
+  nota:"CID só com autorização do paciente (Resolução CFM 2.382/2024). Para afastamento pelo INSS (mais de 15 dias de trabalho com carteira assinada) use o Laudo para o INSS.",
+  gera:v=>[{p:"Atesto, para os devidos fins, que "+quem(v)+" encontra-se em tratamento oncológico sob meus cuidados e deverá permanecer "+gen(v,"afastada","afastado","afastado(a)")+" de suas atividades por "+diasTxt(v)+", a partir de "+dBR(v.iniAf)+"."+(v.word?" CID 10: "+_(8)+" (somente com autorização do paciente).":cidTxt(v))},CONTATO_PROF]},
+ {id:"adm-inss",cat:"adm",titulo:"Laudo médico para o INSS (auxílio por incapacidade temporária)",busca:"inss auxílio doença incapacidade temporária atestmed perícia laudo afastamento",rev:"06/12/2026",
+  campos:["sexo","cpf","diag","cid","dtdiag","tratAtual","limita","dias","iniAf"],
+  nota:"INSS (Atestmed): afastamentos de até 90 dias podem ser concedidos só com este documento, enviado pelo Meu INSS. Precisa estar legível, sem rasuras, com nome, data, CID ou diagnóstico, prazo estimado de afastamento e carimbo/CRM. Acima de 90 dias, o INSS marca perícia presencial.",
+  gera:v=>[
+   {kv:[["Paciente",vv(v.nome,32)+(v.cpf&&v.cpf.trim()?" – CPF "+v.cpf.trim():v.word?" – CPF "+_(14):"")],["Diagnóstico",vv(v.diag,30)],["CID 10",vv(v.cid,8)],["Data do diagnóstico",dBR(v.dtdiag)]]},
+   {p:"Declaro, para fins de requerimento de benefício por incapacidade temporária junto ao INSS, que "+quem({...v,nome:v.nome,cpf:"",word:false})+" encontra-se em tratamento oncológico sob meus cuidados. Tratamento atual: "+vv(v.tratAtual,60).replace(/\.$/,"")+"."+(v.limita&&v.limita.trim()?" Apresenta "+v.limita.trim().replace(/\.$/,"")+".":v.word?" Apresenta "+_(60)+".":"")},
+   {p:"Em razão da doença e do tratamento, "+gen(v,"a paciente","o paciente","o(a) paciente")+" encontra-se "+gen(v,"incapacitada","incapacitado","incapacitado(a)")+" para suas atividades laborais, com afastamento estimado de "+diasTxt(v)+", a partir de "+dBR(v.iniAf)+"."},
+   {p:"Trata-se de neoplasia maligna, doença que dispensa carência para benefícios por incapacidade, nos termos do art. 151 da Lei nº 8.213, de 24/07/1991."},
+   CONTATO_PROF]},
+ {id:"adm-conv",cat:"adm",denso:true,titulo:"Relatório médico para o convênio",busca:"relatório convênio plano de saúde operadora autorização justificativa medicamento ans rol",rev:"06/12/2026",
+  campos:["sexo","cpf","diag","cid","estadio","dtdiag","perfil","previos","atual","solic","justif","refs","urg"],
+  nota:"Esqueleto: os campos grandes também podem ser escritos direto na folha. Seções vazias saem como linhas em branco.",
+  gera:v=>[
+   {kv:[["Paciente",vv(v.nome,32)+(v.cpf&&v.cpf.trim()?" – CPF "+v.cpf.trim():v.word?" – CPF "+_(14):"")],["Diagnóstico",vv(v.diag,30)+" – CID 10 "+vv(v.cid,8)+(v.estadio&&v.estadio.trim()?" – estadio "+v.estadio.trim():v.word?" – estadio "+_(6):"")],["Data do diagnóstico",dBR(v.dtdiag)],["Caráter da solicitação",v.word?"(  ) eletivo   (  ) urgente":v.urg==="urg"?"urgente":"eletivo"]]},
+   ...sec("Perfil molecular / biomarcadores",v.perfil,1),
+   ...sec("Tratamentos prévios",v.previos,3),
+   ...sec("Situação atual",v.atual,3),
+   ...sec("Solicitação",v.solic,2),
+   ...sec("Justificativa",v.justif,5),
+   ...(v.refs&&v.refs.trim()?sec("Referências",v.refs):v.word?sec("Referências",""):[]),
+   {p:"Coloco-me à disposição para esclarecimentos adicionais."},
+   CONTATO_PROF]}
+);
+
 /* ================= TELA ================= */
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -549,6 +614,8 @@ function lista(){
   }).join("")||'<p class="soon">Nenhum modelo encontrado.</p>';
 }
 function bloco(b){
+  if(b.h)return'<div class="sh">'+esc(b.h)+"</div>";
+  if(b.ctt)return'<p class="ctp">'+esc(b.ctt)+"</p>";
   if(b.kv)return'<div class="kv">'+b.kv.map(x=>"<div><b>"+esc(x[0])+":</b> "+esc(x[1])+"</div>").join("")+"</div>";
   if(b.p)return"<p"+(b.nv?' class="nv"':"")+">"+esc(b.p)+"</p>";
   if(b.meds)return'<div class="mg">'+b.meds.map(g=>'<div class="grp"><div class="gl">'+esc(g.g)+"</div>"+g.i.map(x=>'<div class="gi">'+esc(x)+"</div>").join("")+"</div>").join("")+"</div>";
@@ -563,7 +630,7 @@ function render(){
   const d=DOCS.find(x=>x.id===atual);
   $("ttl").textContent=d.titulo;
   const corpo=d.cat==="receita"?montaRx({id:d.base}):d.gera?d.gera(Object.assign({nome:$("nome").value},admV)):d.corpo;
-  $("sheet").classList.toggle("adm",!!d.gera);admPainel(d);
+  $("sheet").classList.toggle("adm",!!d.gera);$("sheet").classList.toggle("denso",!!d.denso);admPainel(d);
   $("bd").innerHTML=corpo.map(bloco).join("");
   rxPainel(d);
   caber();
@@ -590,10 +657,12 @@ function admPainel(d){const el=$("admctl");if(!d.gera){el.hidden=true;admFeito="
   el.hidden=false;if(admFeito===d.id)return;admFeito=d.id;
   el.innerHTML=d.campos.map(k=>{const c=ADM_CAMPOS[k],v=admV[k]||"";
     if(c.t==="sel")return'<div><label class="f" for="a-'+k+'">'+esc(c.l)+'</label><select id="a-'+k+'" data-k="'+k+'">'+c.o.map(o=>'<option value="'+o[0]+'"'+(o[0]===v?" selected":"")+'>'+esc(o[1])+'</option>').join("")+'</select></div>';
+    if(c.t==="area")return'<div><label class="f" for="a-'+k+'">'+esc(c.l)+'</label><textarea id="a-'+k+'" data-k="'+k+'" rows="3" placeholder="'+esc(c.ph||"")+'">'+esc(v)+'</textarea></div>';
+    if(c.t==="one")return'<label style="display:flex;gap:8px;align-items:center;font-size:14px;min-height:36px"><input type="checkbox" data-k="'+k+'" data-one="1"'+(v?" checked":"")+'> '+esc(c.l)+'</label>';
     if(c.t==="chk")return'<div><span class="f" style="display:block;font-size:13px;font-weight:600;color:var(--mute)">'+esc(c.l)+'</span><div class="ck">'+c.o.map(o=>'<label><input type="checkbox" data-k="'+k+'" value="'+o+'"'+((admV.trat||[]).includes(o)?" checked":"")+'> '+esc(o)+'</label>').join("")+'</div></div>';
     return'<div><label class="f" for="a-'+k+'">'+esc(c.l)+'</label><input id="a-'+k+'" data-k="'+k+'" type="'+c.t+'" autocomplete="off" placeholder="'+esc(c.ph||"")+'" value="'+esc(v)+'"></div>'}).join("");}
 $("admctl").addEventListener("input",e=>{const t=e.target,k=t.dataset.k;if(!k)return;
-  if(t.type==="checkbox")admV.trat=[...$("admctl").querySelectorAll('input[type=checkbox]:checked')].map(x=>x.value);else admV[k]=t.value;render()});
+  if(t.dataset.one)admV[k]=t.checked;else if(t.type==="checkbox")admV.trat=[...$("admctl").querySelectorAll('input[type=checkbox]:checked')].map(x=>x.value);else admV[k]=t.value;render()});
 function cab(){$("pnome").textContent=$("nome").value.trim();$("pdata").textContent=dataExtenso()}
 function aviso(t){const m=$("msg");m.textContent=t;m.classList.toggle("on",!!t)}
 $("list").addEventListener("click",e=>{const b=e.target.closest(".doc");if(!b)return;atual=b.dataset.id;try{localStorage.setItem("pb-doc",atual)}catch(x){}render()});
