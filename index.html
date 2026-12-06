@@ -94,8 +94,19 @@ main{padding:28px max(3vw,16px) 48px;display:flex;flex-direction:column;align-it
 .bd .ceg{display:grid;grid-template-columns:1.6fr .5fr 1fr;gap:4mm}
 .bd .cepr{min-height:60mm;padding:1mm 3mm 3mm}.bd .cepr .rxn b:last-child{white-space:nowrap}
 .bd .cesg{display:flex;justify-content:space-between;align-items:flex-end;gap:8mm;margin:2mm 0 5mm}.bd .cesl{text-align:center;border-top:.25mm solid #3a494c;padding-top:1mm;min-width:80mm;font-size:9pt}.bd .cesl small{display:block;font-size:7pt;color:#8a9496}
-#sheet2{margin-top:10px}
-@media print{#sheet2{break-before:page;margin-top:0}}
+.dupla{display:flex;width:297mm;height:210mm;background:#fff;box-shadow:0 1px 2px #0002,0 10px 30px #0002;flex:none}
+.dupla .sheet{width:148.5mm;min-height:0;height:210mm;max-width:none;box-shadow:none;padding:6mm 9mm 0;font-size:8pt;line-height:1.3;overflow:hidden}
+.dupla #sheet2{border-left:.3mm dashed #9aa6a7}
+.dupla .hd{padding-bottom:2mm;margin-bottom:2.5mm}.dupla .hd img{width:9mm;margin-bottom:1mm}.dupla .hd .nm{font-size:13pt}.dupla .hd .es{font-size:8pt;margin-top:1.4mm}.dupla .hd .cv{font-size:5.6pt;margin-top:1.4mm}
+.dupla .ttl{font-size:10pt;margin-bottom:.5mm}.dupla .cevia{font-size:7.5pt;margin-bottom:1.5mm}
+.dupla .bd .cebox{padding:1.2mm 2.5mm;margin-bottom:2mm}.dupla .bd .cet{font-size:6.8pt;margin-bottom:.4mm}.dupla .bd .cel{line-height:1.65}
+.dupla .bd .cepr{min-height:38mm;padding:.5mm 2.5mm 1mm}.dupla .bd .rxh{margin:1mm 0 .8mm}
+.dupla .bd .cesg{margin:1mm 0 3mm;gap:4mm}.dupla .bd .cesl{min-width:58mm;font-size:7.5pt;margin-top:9mm}
+.dupla .ft{padding-top:0}.dupla .rv{margin:1mm 0}.dupla .bar{margin:0 -9mm;height:2.5mm}
+.sheet.simples.ce{padding-top:10mm}.dupla .sheet.simples .bd{font-size:8.5pt}
+@media screen and (max-width:1500px){.dupla{zoom:.78}}
+@media print{.dupla{page:celand;box-shadow:none;height:209.5mm}.dupla .sheet{height:209.5mm;padding:6mm 9mm 0}.dupla .bar{margin:0 -9mm}}
+@page celand{size:A4 landscape;margin:0}
 .loc{display:grid;grid-template-columns:1fr 1fr;gap:6px}.loc label{display:flex;align-items:center;justify-content:center;gap:6px;min-height:42px;border:1px solid var(--line);border-radius:8px;background:var(--panel);cursor:pointer;font-size:15px}.loc label:has(input:checked){border-color:var(--teal);color:light-dark(#00777c,#7fe3e7);font-weight:600}.loc input{accent-color:var(--teal)}
 .doc small.tg{font-size:11px;color:var(--teal)}
 .bd .kv{margin:1mm 0 5mm;line-height:1.7}.bd .kv b{font-weight:600;color:var(--slate)}.sheet.adm .pt .n{visibility:hidden}.sheet.adm .bd p{text-indent:12mm;line-height:1.75;margin-bottom:3mm}
@@ -759,13 +770,15 @@ function render(){
   aviso(d.rascunho?"Rascunho escrito a partir do seu modelo, ainda não revisado. Os trechos em amarelo são textos novos (o amarelo não sai na impressão).":(d.aviso||d.nota||""));
   cab();lista();
 }
-function caber(){
+function caber(){if(DOCS.find(x=>x.id===atual).ceDoc){$("sheet").classList.remove("cpt","cpt2","cpt3");return}
   const sh=$("sheet");sh.classList.remove("cpt","cpt2","cpt3");
   const pr=document.createElement("div");pr.style.cssText="position:absolute;visibility:hidden;height:296mm";document.body.appendChild(pr);
   const lim=pr.getBoundingClientRect().height;pr.remove();
   sh.classList.add("medir");for(const c of ["cpt","cpt2","cpt3"]){if(sh.getBoundingClientRect().height<=lim+1)break;sh.classList.add(c)}sh.classList.remove("medir");
 }
-function via2(){const old=$("sheet2");if(old)old.remove();const d=DOCS.find(x=>x.id===atual);if(!d||!d.ceDoc)return;
+function via2(){const old=$("sheet2");if(old)old.remove();const d=DOCS.find(x=>x.id===atual);const w=$("dupla");
+  if(!d||!d.ceDoc){if(w){w.before($("sheet"));w.remove()}return}
+  let wr=w;if(!wr){wr=document.createElement("div");wr.id="dupla";wr.className="dupla";$("sheet").before(wr);wr.appendChild($("sheet"))}
   const c=$("sheet").cloneNode(true);c.querySelectorAll("[id]").forEach(e=>e.removeAttribute("id"));c.querySelectorAll("[contenteditable]").forEach(e=>e.removeAttribute("contenteditable"));
   c.id="sheet2";c.querySelector(".cevia").textContent="2ª via – Paciente";$("sheet").after(c)}
 addEventListener("beforeprint",()=>{caber();via2()});
