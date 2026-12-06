@@ -166,11 +166,7 @@ const DOCS=[
  {id:"tc",cat:"orient",titulo:"Orientações – TC (Docetaxel + Ciclofosfamida)",busca:"tc docetaxel ciclofosfamida",rev:"05/12/2026",corpo:[
    {p:INTRO_B},{p:MEDS_TXT},
    {meds:[{g:"QUIMIOTERAPIA",i:["1) Docetaxel (por via venosa)","2) Ciclofosfamida (por via venosa)"]}]},
-   {p:CICLO(21)},{p:ENF},{p:EFEITOS(false)},{p:CUIDADOS},{alerta:ALERTA},CONTATOS]},
- {id:"ac-pembro",cat:"orient",titulo:"Orientações – Doxorrubicina + Ciclofosfamida + Pembrolizumabe",busca:"ac pembrolizumabe keynote 522 imunoterapia",rev:"05/12/2026",corpo:[
-   {p:INTRO_A},{p:MEDS_TXT},
-   {meds:[{g:"QUIMIOTERAPIA",i:["1) Doxorrubicina (por via venosa)","2) Ciclofosfamida (por via venosa)"]},{g:"IMUNOTERAPIA",i:["3) Pembrolizumabe (por via venosa)"]}]},
-   {p:CICLO(21)},{p:EFEITOS(true)},{p:IMUNO,nv:1},{p:CUIDADOS},{alerta:ALERTA_IO},CONTATOS]}
+   {p:CICLO(21)},{p:ENF},{p:EFEITOS(false)},{p:CUIDADOS},{alerta:ALERTA},CONTATOS]}
 ];
 
 /* ---------- RASCUNHOS (05/12/2026) – escritos a partir do modelo do Dr. Pedro; aguardam revisão ---------- */
@@ -208,7 +204,7 @@ DOCS.push(
    {p:INTRO_A},{p:MEDS_TXT},CAPE_MEDS,
    {p:"Os comprimidos são tomados de 12 em 12 horas, até 30 minutos após o café da manhã e o jantar, durante 14 dias seguidos, seguidos de 7 dias sem o medicamento; o ciclo se repete a cada 21 dias. A dose exata está na receita médica. "+CONSULTACICLO,nv:1},
    {p:CAPE_EF,nv:1},{p:CAPE_CUID,nv:1},...FIM]),
- RASC("kn522","Orientações – Carboplatina + Paclitaxel + Pembrolizumabe, seguidos de AC + Pembrolizumabe","keynote 522 kn522 pembrolizumabe carboplatina paclitaxel ac triplo negativo",[
+ RASC("kn522","Orientações – KEYNOTE-522: Carboplatina + Paclitaxel + Pembrolizumabe, seguidos de AC + Pembrolizumabe","keynote 522 kn522 pembrolizumabe carboplatina paclitaxel ac triplo negativo",[
    {p:INTRO_B},{p:MEDS_TXT},
    {meds:[{g:"QUIMIOTERAPIA",i:["1) Carboplatina (por via venosa)","2) Paclitaxel (por via venosa)","3) Doxorrubicina (por via venosa)","4) Ciclofosfamida (por via venosa)"]},{g:"IMUNOTERAPIA",i:["5) Pembrolizumabe (por via venosa)"]}]},
    {p:"O tratamento é feito em duas etapas. Na 1ª etapa (12 semanas), a carboplatina e o paclitaxel são aplicados semanalmente, e o pembrolizumabe a cada 21 dias. Na 2ª etapa (4 ciclos), a doxorrubicina e a ciclofosfamida são aplicadas a cada 21 dias, mantendo o pembrolizumabe a cada 21 dias. Após a cirurgia, o pembrolizumabe pode ser continuado, conforme orientação médica. "+CONSULTA3,nv:1},
@@ -231,6 +227,9 @@ DOCS.push(
    {p:ENF},{p:EFEITOS(false)},{p:ECO,nv:1},...FIM])
 );
 
+{const k=DOCS.find(d=>d.id==="kn522");
+ DOCS.push({...k,id:"kn522dd",titulo:"Orientações – KEYNOTE-522 dose densa: Carboplatina + Paclitaxel + Pembrolizumabe, seguidos de AC a cada 14 dias + Pembrolizumabe",busca:k.busca+" dose densa 14",
+  corpo:k.corpo.map(b=>b.p&&b.p.startsWith("O tratamento é feito em duas etapas")?{p:"O tratamento é feito em duas etapas. Na 1ª etapa (12 semanas), a carboplatina e o paclitaxel são aplicados semanalmente, e o pembrolizumabe a cada 21 dias. Na 2ª etapa (4 ciclos), a doxorrubicina e a ciclofosfamida são aplicadas a cada 14 dias (dose densa), mantendo o pembrolizumabe a cada 21 dias. Após a cirurgia, o pembrolizumabe pode ser continuado, conforme orientação médica. Você terá consultas médicas a cada 3 semanas na 1ª etapa e a cada 2 semanas na 2ª etapa, e deverá fazer também um exame laboratorial de sangue (solicitado a cada consulta médica).",nv:1}:b)});}
 /* ---------- EFEITOS COLATERAIS INDIVIDUALIZADOS POR ESQUEMA (rascunho 05/12/2026) ---------- */
 const EF=l=>"Os efeitos colaterais principais foram explicados durante a consulta, e podem variar muito. Lembrando que os mais comuns são: "+l+". Siga sempre as orientações de medicamentos fornecidas na receita médica. Qualquer procedimento cirúrgico deve ser previamente comunicado à equipe médica.";
 const MENS="; em mulheres que ainda menstruam, também pode haver alteração ou interrupção da menstruação";
@@ -256,10 +255,10 @@ const AT_KN="Na 1ª etapa, o efeito que mais merece atenção é a neuropatia do
 const L_TDXD="náuseas e vômitos (que podem durar alguns dias após a aplicação), fraqueza, queda de cabelo, alteração na contagem de células sanguíneas e em outros exames laboratoriais, alteração do apetite e paladar e alterações no hábito intestinal (prisão de ventre ou diarreia); na 2ª etapa, também dormência ou formigamento nas mãos e pés, alterações nas unhas e diarreia";
 const AT_TDXD="O trastuzumabe deruxtecana pode causar náuseas importantes: use os remédios contra enjoo exatamente como prescritos, inclusive nos dias seguintes. Raramente, pode causar inflamação nos pulmões: comunique logo tosse nova, falta de ar ou febre. Na 2ª etapa, avise se surgir formigamento nas mãos e nos pés (paclitaxel) ou diarreia persistente (pertuzumabe). Durante todo o tratamento serão feitos exames periódicos do coração (ecocardiograma).";
 const EFX={
- "ac":[L_AC,AT_AC+AT_GCSF],"ac21":[L_AC,AT_AC],"ac-pembro":[L_AC,AT_AC],
+ "ac":[L_AC,AT_AC+AT_GCSF],"ac21":[L_AC,AT_AC],
  "pacli":[L_PACLI,AT_NEURO],"pacli-h":[L_PACLI,AT_NEURO_C+AT_HER2],"thp":[L_PACLI+", e diarreia",AT_NEURO_C+AT_PERT+AT_HER2],
  "tchp":[L_TCHP,"A diarreia é o efeito mais frequente deste esquema: siga a receita e avise a equipe se ela for intensa ou persistente (4 ou mais evacuações por dia além do habitual). "+AT_DOCE+AT_HER2],
- "tc":[L_TC,AT_DOCE+AT_INF],"kn522":[L_KN,AT_KN],"tdxd":[L_TDXD,AT_TDXD],
+ "tc":[L_TC,AT_DOCE+AT_INF],"kn522":[L_KN,AT_KN],"kn522dd":[L_KN,AT_KN+" Na 2ª etapa, a cada 14 dias, é usada uma injeção que estimula a produção das células de defesa (conforme a receita); ela pode causar dor nos ossos por alguns dias."],"tdxd":[L_TDXD,AT_TDXD],
  "cp12":[L_CP,AT_CP],"cp28":[L_CP,AT_CP],"cisgem":[L_GEM(" (que podem durar alguns dias após a aplicação)"),AT_CIS],"carbogem":[L_GEM(""),AT_CG]
 };
 const VELHOS=["A cisplatina exige","Durante o tratamento serão feitos exames periódicos","O trastuzumabe deruxtecana pode causar"];
@@ -268,7 +267,7 @@ for(const d of DOCS){const x=EFX[d.id];if(!x)continue;d.rascunho=true;
   const i=d.corpo.findIndex(b=>b.p&&b.p.startsWith("Os efeitos colaterais principais"));
   d.corpo.splice(i,1,{p:EF(x[0]),nv:1},{p:x[1],nv:1});
 }
-{const ORD=["ac","ac21","ac-pembro","kn522","pacli","pacli-h","thp","tchp","tc","tdxd","cp12","cp28","cisgem","carbogem","capealt","cape21"];DOCS.sort((a,b)=>ORD.indexOf(a.id)-ORD.indexOf(b.id))}
+{const ORD=["ac","ac21","kn522","kn522dd","pacli","pacli-h","thp","tchp","tc","tdxd","cp12","cp28","cisgem","carbogem","capealt","cape21"];DOCS.sort((a,b)=>ORD.indexOf(a.id)-ORD.indexOf(b.id))}
 
 /* ================= TELA ================= */
 const $=id=>document.getElementById(id);
