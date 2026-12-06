@@ -84,7 +84,7 @@ main{padding:28px max(3vw,16px) 48px;display:flex;flex-direction:column;align-it
 .sheet.medir{width:210mm;max-width:none;min-height:0;padding:10mm 20mm 0;font-size:10pt}.sheet.medir .bar{margin:0 -20mm}
 .sheet.cpt{font-size:9.4pt;line-height:1.38}.sheet.cpt .bd p{margin-bottom:1.5mm}.sheet.cpt .ft{padding-top:10mm}.sheet.cpt .hd img{width:14mm}.sheet.cpt2{font-size:9pt;line-height:1.34}.sheet.cpt3{font-size:8.6pt;line-height:1.3}.sheet.cpt3 .bd p{margin-bottom:1.1mm}.sheet.cpt2 .hd{margin-bottom:3mm}.sheet.cpt2 .ft{padding-top:8mm}
 .bd .sh{font-weight:600;color:var(--slate);letter-spacing:.03em;margin:3.5mm 0 1mm}.bd p.ctp{text-indent:0!important;font-size:8pt;color:#6b7a7b;margin-top:6mm;text-align:left}.sheet.adm.denso .bd p{text-indent:0;line-height:1.45;margin-bottom:1.5mm;white-space:pre-line}.sheet.adm.denso .bd .kv{margin-bottom:2mm;line-height:1.5}
-.sheet.simples .hd,.sheet.simples .bar,.sheet.simples .rv{display:none}.sheet.simples{padding-top:22mm}.sheet.simples .ttl{text-align:center;letter-spacing:.2em;text-transform:uppercase;margin-bottom:8mm}.sheet.simples .bd{font-size:11pt}.sheet.simples .bd .kv{line-height:2}
+.sheet.simples .hd,.sheet.simples .bar,.sheet.simples .rv{display:none}.sheet.simples{padding-top:22mm}.sheet.simples .ttl{text-align:center;letter-spacing:.2em;text-transform:uppercase;margin-bottom:8mm}.sheet.simples .bd{font-size:11pt}.sheet.simples .bd .kv,.bd .kv.ex{line-height:2}
 .bd .kv{margin:1mm 0 5mm;line-height:1.7}.bd .kv b{font-weight:600;color:var(--slate)}.sheet.adm .pt .n{visibility:hidden}.sheet.adm .bd p{text-indent:12mm;line-height:1.75;margin-bottom:3mm}
 #admctl textarea{width:100%;font:inherit;font-size:15px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink);resize:vertical}#admctl input[type=number],#admctl input[type=time]{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink);min-height:44px}
 #admctl{display:flex;flex-direction:column;gap:10px}#admctl .ck{display:grid;grid-template-columns:1fr 1fr;gap:2px 8px;font-size:14px}#admctl .ck label{display:flex;gap:6px;align-items:center;min-height:30px}
@@ -177,6 +177,7 @@ select{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid
 const CATS=[
   {id:"orient",nome:"Orientações de quimioterapia"},
   {id:"receita",nome:"Receitas por esquema"},
+  {id:"exame",nome:"Pedidos de exames"},
   {id:"sint",nome:"Sintomáticos avulsos"},
   {id:"adm",nome:"Administrativos"}
 ];
@@ -627,6 +628,12 @@ DOCS.push(
    CONTATO_PROF]}
 );
 
+/* ---------- PEDIDOS DE EXAMES (06/12/2026) ---------- */
+ADM_CAMPOS.indic={l:"Indicação (opcional)",t:"text",ph:"ex.: Pré-tratamento com fluoropirimidina"};
+DOCS.push({id:"ex-dpyd",cat:"exame",titulo:"Solicitação de exame",lista:"Pesquisa de polimorfismos no gene DPYD",busca:"dpyd dpd fluoropirimidina 5-fu capecitabina farmacogenética polimorfismo exame pedido",rev:"06/12/2026",
+ campos:["cid","indic"],
+ gera:v=>[{kv:[["Solicito","Pesquisa de polimorfismos no gene DPYD"],["CID 10",vv(v.cid,8)]].concat(v.indic&&v.indic.trim()?[["Indicação",v.indic.trim()]]:v.word?[["Indicação",_(40)]]:[])}]});
+
 /* ---------- INCA (06/12/2026): receitas e pedidos simples, sem papel timbrado ---------- */
 DOCS.push(
  {id:"inca-calcio",cat:"inca",simples:true,titulo:"Receita",busca:"inca receita cálcio vitamina d",rev:"06/12/2026",
@@ -648,7 +655,7 @@ function dataExtenso(){const v=$("data").value;if(!v)return"";const[a,m,d]=v.spl
 const SITIOS=["Mama","Gastrointestinal"];
 function ordSit(ds){if(!ds.some(d=>d.sitio))return ds;let out=[];for(const st of SITIOS){const g=ds.filter(d=>(d.sitio||"Mama")===st);g.forEach((d,i)=>out.push(Object.assign({},d,{sub:i?"":st})))}return out}
 const abertos=new Set();
-function btnDoc(d){return'<button class="doc" type="button" data-id="'+esc(d.id)+'" aria-current="'+(d.id===atual)+'">'+esc(d.titulo.replace(/^(Orientações|Receita) – /,"").replace(/^Declaração para /,"").replace(/^./,c=>c.toUpperCase()))+(d.rascunho?' <small>rascunho</small>':d.aviso?' <small>revisar</small>':"")+'</button>'}
+function btnDoc(d){return'<button class="doc" type="button" data-id="'+esc(d.id)+'" aria-current="'+(d.id===atual)+'">'+esc((d.lista||d.titulo).replace(/^(Orientações|Receita) – /,"").replace(/^Declaração para /,"").replace(/^./,c=>c.toUpperCase()))+(d.rascunho?' <small>rascunho</small>':d.aviso?' <small>revisar</small>':"")+'</button>'}
 function lista(){
   const q=$("q").value.trim().toLowerCase();
   $("list").innerHTML=CATS.map(c=>{
@@ -682,7 +689,7 @@ function render(){
   const d=DOCS.find(x=>x.id===atual);
   $("ttl").textContent=d.titulo;
   const corpo=d.cat==="receita"?montaRx({id:d.base}):d.gera?d.gera(Object.assign({nome:$("nome").value},admV)):d.corpo;
-  $("sheet").classList.toggle("adm",!!d.gera);$("sheet").classList.toggle("denso",!!d.denso);$("sheet").classList.toggle("simples",!!d.simples);document.querySelector(".sg").textContent=d.simples?"Dr. Pedro Bergmann – CRM-RJ 52-99775-7":"Dr. Pedro Bergmann – Oncologia Clínica – CRM-RJ 52-99775-7 – RQE 58158";document.querySelectorAll(".inca button.doc").forEach(b=>b.setAttribute("aria-current",b.dataset.id===atual));admPainel(d);
+  $("sheet").classList.toggle("adm",!!d.gera&&d.cat==="adm");$("sheet").classList.toggle("denso",!!d.denso);$("sheet").classList.toggle("simples",!!d.simples);document.querySelector(".sg").textContent=d.simples?"Dr. Pedro Bergmann – CRM-RJ 52-99775-7":"Dr. Pedro Bergmann – Oncologia Clínica – CRM-RJ 52-99775-7 – RQE 58158";document.querySelectorAll(".inca button.doc").forEach(b=>b.setAttribute("aria-current",b.dataset.id===atual));admPainel(d);
   $("bd").innerHTML=corpo.map(bloco).join("");
   rxPainel(d);
   caber();
