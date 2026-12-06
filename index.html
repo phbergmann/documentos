@@ -153,18 +153,6 @@ select{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid
   </div>
   <div><label class="f" for="q">Buscar modelo</label><input id="q" type="search" placeholder="ex.: AC, TC, trastuzumabe" autocomplete="off"></div>
   <div class="menu">
-  <details class="inca m1"><summary class="cat">INCA <em>(5)</em></summary>
-    <div class="docs">
-      <div class="sub0">Receitas e pedidos</div>
-      <button class="doc" type="button" data-id="inca-calcio" aria-current="false">Cálcio + Vitamina D</button>
-      <button class="doc" type="button" data-id="inca-dmo" aria-current="false">Densitometria óssea</button>
-      <button class="doc" type="button" data-id="inca-odonto" aria-current="false">Relatório para dentista</button>
-      <div class="sub0">Gratuidade de transporte</div>
-      <a class="doc" href="https://phbergmann.github.io/documentos/gratuidade/vale-social-inca-hc3.pdf" target="_blank" rel="noopener">Vale Social – laudo pré-preenchido <small>PDF</small></a>
-      <a class="doc" href="https://phbergmann.github.io/documentos/gratuidade/riocard-especial-inca-hc3.pdf" target="_blank" rel="noopener">Riocard Especial – laudo pré-preenchido <small>PDF</small></a>
-    </div>
-    <p class="note" style="margin:6px 10px 0">Abra no Chrome para preencher os campos na tela e depois imprima. Já vêm com seus dados e os do HC III.</p>
-  </details>
   <nav id="list" aria-label="Modelos"></nav>
   </div>
   <div id="rxctl" hidden></div>
@@ -654,7 +642,7 @@ DOCS.push(
 );
 
 /* ---------- RECEITAS DE SUPORTE (06/12/2026) ---------- */
-DOCS.push({id:"rx-compressao",cat:"receita",menu:["Receitas","Sintomáticos","Neuropatia"],lista:"Luva e meia de compressão (taxanos)",titulo:"Receita – Compressão para prevenção de neuropatia (taxanos)",busca:"luva meia compressão neuropatia taxano paclitaxel docetaxel polar receita",rev:"06/12/2026",
+DOCS.push({id:"rx-compressao",cat:"receita",local:true,menu:["Receitas","Sintomáticos","Neuropatia"],lista:"Luva e meia de compressão (taxanos)",titulo:"Receita – Compressão para prevenção de neuropatia (taxanos)",busca:"luva meia compressão neuropatia taxano paclitaxel docetaxel polar receita",rev:"06/12/2026",
  corpo:[{via:"USO EXTERNO",rxs:[["Luva de procedimento (látex ou nitrílica) um tamanho menor que o habitual","Usar nas duas mãos, começando 30 minutos antes e durante toda a aplicação da quimioterapia."],["Meia de compressão até a panturrilha","Usar nos dois pés, começando 30 minutos antes e durante toda a aplicação da quimioterapia."]]}]});
 
 /* ---------- RECEITAS DE CONTROLE ESPECIAL (06/12/2026) ----------
@@ -691,20 +679,25 @@ DOCS.push(
 
 /* ---------- PEDIDOS DE EXAMES (06/12/2026) ---------- */
 ADM_CAMPOS.indic={l:"Indicação (opcional)",t:"text",ph:"ex.: Pré-tratamento com fluoropirimidina"};
-DOCS.push({id:"ex-dpyd",cat:"exame",titulo:"Solicitação de exame",lista:"Pesquisa de polimorfismos no gene DPYD",busca:"dpyd dpd fluoropirimidina 5-fu capecitabina farmacogenética polimorfismo exame pedido",rev:"06/12/2026",
+DOCS.push({id:"ex-dpyd",cat:"exame",local:true,titulo:"Solicitação de exame",lista:"Pesquisa de polimorfismos no gene DPYD",busca:"dpyd dpd fluoropirimidina 5-fu capecitabina farmacogenética polimorfismo exame pedido",rev:"06/12/2026",
  campos:["cid","indic"],
  gera:v=>[{kv:[["Solicito","Pesquisa de polimorfismos no gene DPYD"],["CID 10",vv(v.cid,8)]].concat(v.indic&&v.indic.trim()?[["Indicação",v.indic.trim()]]:v.word?[["Indicação",_(40)]]:[])}]});
-DOCS.push({id:"ex-molec",cat:"exame",titulo:"Liberação de material para análise molecular",busca:"análise molecular lâminas blocos anatomia patológica patologia liberação material ngs",rev:"06/12/2026",
+DOCS.push({id:"ex-molec",cat:"exame",local:true,titulo:"Liberação de material para análise molecular",busca:"análise molecular lâminas blocos anatomia patológica patologia liberação material ngs",rev:"06/12/2026",
  corpo:[{p:"Ao laboratório de anatomia patológica, solicito fornecer lâminas e/ou blocos do(a) paciente acima para que seja realizada a análise molecular."},{p:"Paciente ciente da solicitação."}]});
 
 /* ---------- INCA (06/12/2026): receitas e pedidos simples, sem papel timbrado ---------- */
 DOCS.push(
- {id:"inca-calcio",cat:"inca",simples:true,titulo:"Receita",busca:"inca receita cálcio vitamina d",rev:"06/12/2026",
+ {id:"inca-calcio",cat:"receita",local:true,menu:["Receitas","Sintomáticos","Saúde óssea"],lista:"Cálcio + Vitamina D",titulo:"Receita",busca:"inca receita cálcio vitamina d",rev:"06/12/2026",
   corpo:[{rxs:[["Citrato malato de cálcio 500 mg + Vitamina D 1.000 UI","Tomar 1 comprimido após o almoço, todos os dias."]]}]},
- {id:"inca-dmo",cat:"inca",simples:true,titulo:"Solicitação de exame",busca:"inca densitometria óssea dmo inibidor de aromatase pedido exame",rev:"06/12/2026",
+ {id:"inca-dmo",cat:"exame",local:true,lista:"Densitometria óssea",titulo:"Solicitação de exame",busca:"inca densitometria óssea dmo inibidor de aromatase pedido exame",rev:"06/12/2026",
   corpo:[{kv:[["Solicito","Densitometria óssea"],["Indicação","Uso de inibidor de aromatase."]]}]},
- {id:"inca-odonto",cat:"inca",simples:true,titulo:"Relatório médico",busca:"inca relatório odontológico dentista procedimento contraindicação",rev:"06/12/2026",
+ {id:"inca-odonto",cat:"adm",local:true,lista:"Relatório para dentista",titulo:"Relatório médico",busca:"inca relatório odontológico dentista procedimento contraindicação",rev:"06/12/2026",
   corpo:[{p:"Paciente sem contraindicação oncológica para procedimentos odontológicos."}]});
+
+/* Laudos de gratuidade do INCA: o próprio PDF, sem timbre */
+DOCS.push(
+ {id:"pdf-vale",cat:"adm",menu:["Administrativos","Gratuidade de transporte (INCA)"],lista:"Vale Social – laudo pré-preenchido",tag:"PDF do INCA",titulo:"Vale Social",busca:"vale social gratuidade transporte inca laudo",href:"https://phbergmann.github.io/documentos/gratuidade/vale-social-inca-hc3.pdf"},
+ {id:"pdf-riocard",cat:"adm",menu:["Administrativos","Gratuidade de transporte (INCA)"],lista:"Riocard Especial – laudo pré-preenchido",tag:"PDF do INCA",titulo:"Riocard Especial",busca:"riocard especial gratuidade transporte inca laudo",href:"https://phbergmann.github.io/documentos/gratuidade/riocard-especial-inca-hc3.pdf"});
 
 /* ================= TELA ================= */
 const $=id=>document.getElementById(id);
@@ -718,14 +711,14 @@ function dataExtenso(){const v=$("data").value;if(!v)return"";const[a,m,d]=v.spl
 const SITIOS=["Mama","Gastrointestinal","Suporte"];
 function ordSit(ds){if(!ds.some(d=>d.sitio))return ds;let out=[];for(const st of SITIOS){const g=ds.filter(d=>(d.sitio||"Mama")===st);g.forEach((d,i)=>out.push(Object.assign({},d,{sub:i?"":st})))}return out}
 const abertos=new Set();
-const MENU_ORD=["Orientações de quimioterapia","Receitas","Por esquema","Sintomáticos","Pedidos de exames","Administrativos","Mama","Gastrointestinal","Dor","Neuropatia","Náusea","Humor, sono e fogachos","Saúde vaginal"];
+const MENU_ORD=["Orientações de quimioterapia","Receitas","Por esquema","Sintomáticos","Pedidos de exames","Administrativos","Gratuidade de transporte (INCA)","Mama","Gastrointestinal","Dor","Neuropatia","Náusea","Humor, sono e fogachos","Saúde óssea","Saúde vaginal"];
 function caminho(d){if(d.menu)return d.menu;const c=(CATS.find(x=>x.id===d.cat)||{}).nome;
   if(d.cat==="orient")return["Orientações de quimioterapia",d.sitio||"Mama"];if(d.cat==="receita")return["Receitas","Por esquema",d.sitio||"Mama"];return[c]}
-function btnDoc(d){return'<button class="doc" type="button" data-id="'+esc(d.id)+'" aria-current="'+(d.id===atual)+'">'+esc((d.lista||d.titulo).replace(/^(Orientações|Receita) – /,"").replace(/^Declaração para /,"").replace(/^./,c=>c.toUpperCase()))+(d.tag?' <small class="tg">'+esc(d.tag)+'</small>':"")+(d.rascunho?' <small>rascunho</small>':"")+'</button>'}
+function btnDoc(d){if(d.href)return'<a class="doc" href="'+esc(d.href)+'" target="_blank" rel="noopener">'+esc(d.lista)+' <small class="tg">'+esc(d.tag)+'</small></a>';return'<button class="doc" type="button" data-id="'+esc(d.id)+'" aria-current="'+(d.id===atual)+'">'+esc((d.lista||d.titulo).replace(/^(Orientações|Receita) – /,"").replace(/^Declaração para /,"").replace(/^./,c=>c.toUpperCase()))+(d.tag?' <small class="tg">'+esc(d.tag)+'</small>':"")+(d.rascunho?' <small>rascunho</small>':"")+'</button>'}
 function lista(){
   const q=$("q").value.trim().toLowerCase();
   const raiz={f:new Map(),d:[],n:0};
-  for(const d of DOCS){if(d.cat==="inca")continue;const p=caminho(d);let no=raiz;no.n++;
+  for(const d of DOCS){const p=caminho(d);let no=raiz;no.n++;
     if(q&&!(d.titulo+" "+(d.lista||"")+" "+d.busca).toLowerCase().includes(q))continue;
     for(const k of p){if(!no.f.has(k))no.f.set(k,{f:new Map(),d:[],n:0});no=no.f.get(k)}no.d.push(d)}
   const conta=no=>no.d.length+[...no.f.values()].reduce((a,x)=>a+conta(x),0);
@@ -767,7 +760,7 @@ function render(){
   $("rv").textContent=d.rascunho?"RASCUNHO – texto ainda não revisado":"Modelo revisado em "+d.rev;
   $("mcat").textContent=(d.cat==="inca"?["INCA"]:caminho(d)).join(" · ")+(d.local?" · "+(LOCAL==="inca"?"versão INCA (sem timbre)":"versão consultório"):"");
   $("mrev").textContent=d.rascunho?"Rascunho, aguardando sua revisão":"Última revisão do modelo: "+d.rev;
-  aviso(d.rascunho?"Rascunho escrito a partir do seu modelo, ainda não revisado. Os trechos em amarelo são textos novos (o amarelo não sai na impressão).":(d.aviso||d.nota||""));
+  aviso(LOCAL==="inca"&&!d.local?"Este modelo é do consultório: sai com seu timbre"+(d.cat==="orient"?" e os contatos do consultório":"")+", mesmo com INCA selecionado.":d.rascunho?"Rascunho escrito a partir do seu modelo, ainda não revisado. Os trechos em amarelo são textos novos (o amarelo não sai na impressão).":(d.aviso||d.nota||""));
   cab();lista();
 }
 function caber(){if(DOCS.find(x=>x.id===atual).ceDoc){$("sheet").classList.remove("cpt","cpt2","cpt3");return}
@@ -805,7 +798,7 @@ function aviso(t){const m=$("msg");m.textContent=t;m.classList.toggle("on",!!t)}
 $("list").addEventListener("click",e=>{const b=e.target.closest(".doc");if(!b)return;atual=b.dataset.id;try{localStorage.setItem("pb-doc",atual)}catch(x){}render()});
 $("q").addEventListener("input",lista);
 document.querySelectorAll('input[name=loc]').forEach(r=>{r.checked=r.value===LOCAL;r.addEventListener("change",()=>{LOCAL=r.value;try{localStorage.setItem("pb-local",LOCAL)}catch(e){}render()})});
-document.querySelector(".inca").addEventListener("click",e=>{const b=e.target.closest("button.doc");if(!b)return;atual=b.dataset.id;try{localStorage.setItem("pb-doc",atual)}catch(x){}render()});
+if(document.querySelector(".inca"))document.querySelector(".inca").addEventListener("click",e=>{const b=e.target.closest("button.doc");if(!b)return;atual=b.dataset.id;try{localStorage.setItem("pb-doc",atual)}catch(x){}render()});
 $("nome").addEventListener("input",()=>{if(DOCS.find(x=>x.id===atual).gera)render();else cab()});
 $("data").addEventListener("input",cab);
 $("pnome").addEventListener("input",()=>{$("nome").value=$("pnome").textContent;});
