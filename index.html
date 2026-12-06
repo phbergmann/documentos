@@ -161,7 +161,7 @@ const DOCS=[
  {id:"pacli-h",cat:"orient",titulo:"Orientações – Paclitaxel + Trastuzumabe",busca:"paclitaxel trastuzumabe herceptin apt th taxol",rev:"05/12/2026",corpo:[
    {p:INTRO_B},{p:MEDS_TXT},
    {meds:[{g:"QUIMIOTERAPIA",i:["1) Paclitaxel (por via venosa)"]},{g:"TERAPIA-ALVO",i:["2) Trastuzumabe (por via venosa)"]}]},
-   {p:"As aplicações são feitas semanalmente. Você terá sempre uma consulta médica a cada 3 semanas, e deverá fazer também um exame laboratorial de sangue (solicitado a cada consulta médica)."},
+   {p:"As aplicações são feitas semanalmente. Você terá consultas médicas e exames laboratoriais de sangue periódicos, conforme orientação da equipe médica.",nv:1},
    {p:ENF},{p:EFEITOS(false)},{p:CUIDADOS},{alerta:ALERTA},CONTATOS]},
  {id:"tc",cat:"orient",titulo:"Orientações – TC (Docetaxel + Ciclofosfamida)",busca:"tc docetaxel ciclofosfamida",rev:"05/12/2026",corpo:[
    {p:INTRO_B},{p:MEDS_TXT},
@@ -170,6 +170,7 @@ const DOCS=[
 ];
 
 /* ---------- RASCUNHOS (05/12/2026) – escritos a partir do modelo do Dr. Pedro; aguardam revisão ---------- */
+const CONSULTAVAR="Você terá consultas médicas e exames laboratoriais de sangue periódicos, conforme orientação da equipe médica.";
 const CONSULTA3="Você terá sempre uma consulta médica a cada 3 semanas, e deverá fazer também um exame laboratorial de sangue (solicitado a cada consulta médica).";
 const CONSULTACICLO="Você terá sempre uma consulta médica antes de cada início de ciclo, e deverá fazer também um exame laboratorial de sangue (solicitado a cada consulta médica).";
 const D18="As aplicações são feitas nos dias 1 e 8, e o ciclo se repete a cada 21 dias. "+CONSULTACICLO;
@@ -182,13 +183,13 @@ const RASC=(id,titulo,busca,corpo,compacto)=>({id,cat:"orient",titulo,busca,rev:
 DOCS.push(
  RASC("pacli","Orientações – Paclitaxel semanal","paclitaxel taxol semanal",[
    {p:INTRO_B},{p:MEDS_TXT},{meds:[{g:"QUIMIOTERAPIA",i:["1) Paclitaxel (por via venosa)"]}]},
-   {p:"As aplicações são feitas semanalmente. "+CONSULTA3},{p:ENF},{p:EFEITOS(false)},...FIM]),
+   {p:"As aplicações são feitas semanalmente. "+CONSULTAVAR,nv:1},{p:ENF},{p:EFEITOS(false)},...FIM]),
  RASC("cp12","Orientações – Carboplatina + Paclitaxel semanais (12 semanas)","carboplatina paclitaxel semanal contínuo 12 auc 1,5",[
    {p:INTRO_B},{p:MEDS_TXT},{meds:[{g:"QUIMIOTERAPIA",i:["1) Carboplatina (por via venosa)","2) Paclitaxel (por via venosa)"]}]},
-   {p:"As aplicações são feitas semanalmente, de forma contínua, por 12 semanas. "+CONSULTA3,nv:1},{p:ENF},{p:EFEITOS(false)},...FIM]),
+   {p:"As aplicações são feitas semanalmente, de forma contínua, por 12 semanas. "+CONSULTAVAR,nv:1},{p:ENF},{p:EFEITOS(false)},...FIM]),
  RASC("cp28","Orientações – Carboplatina + Paclitaxel (dias 1, 8 e 15, a cada 28 dias)","carboplatina paclitaxel d1 d8 d15 28 pattern",[
    {p:INTRO_B},{p:MEDS_TXT},{meds:[{g:"QUIMIOTERAPIA",i:["1) Carboplatina (por via venosa)","2) Paclitaxel (por via venosa)"]}]},
-   {p:"As aplicações são feitas nos dias 1, 8 e 15, seguidas de uma semana sem aplicação, e o ciclo se repete a cada 28 dias. "+CONSULTACICLO,nv:1},{p:ENF},{p:EFEITOS(false)},...FIM]),
+   {p:"As aplicações são feitas nos dias 1, 8 e 15, seguidas de uma semana sem aplicação, e o ciclo se repete a cada 28 dias. "+CONSULTAVAR,nv:1},{p:ENF},{p:EFEITOS(false)},...FIM]),
  RASC("cisgem","Orientações – Cisplatina + Gencitabina (dias 1 e 8, a cada 21 dias)","cisplatina gencitabina d1 d8 21",[
    {p:INTRO_B},{p:MEDS_TXT},{meds:[{g:"QUIMIOTERAPIA",i:["1) Cisplatina (por via venosa)","2) Gencitabina (por via venosa)"]}]},
    {p:D18,nv:1},{p:ENF},{p:EFEITOS(false)},
@@ -207,7 +208,7 @@ DOCS.push(
  RASC("kn522","Orientações – KEYNOTE-522: Carboplatina + Paclitaxel + Pembrolizumabe, seguidos de AC + Pembrolizumabe","keynote 522 kn522 pembrolizumabe carboplatina paclitaxel ac triplo negativo",[
    {p:INTRO_B},{p:MEDS_TXT},
    {meds:[{g:"QUIMIOTERAPIA",i:["1) Carboplatina (por via venosa)","2) Paclitaxel (por via venosa)","3) Doxorrubicina (por via venosa)","4) Ciclofosfamida (por via venosa)"]},{g:"IMUNOTERAPIA",i:["5) Pembrolizumabe (por via venosa)"]}]},
-   {p:"O tratamento é feito em duas etapas. Na 1ª etapa (12 semanas), a carboplatina e o paclitaxel são aplicados semanalmente, e o pembrolizumabe a cada 21 dias. Na 2ª etapa (4 ciclos), a doxorrubicina e a ciclofosfamida são aplicadas a cada 21 dias, mantendo o pembrolizumabe a cada 21 dias. Após a cirurgia, o pembrolizumabe pode ser continuado, conforme orientação médica. "+CONSULTA3,nv:1},
+   {p:"O tratamento é feito em duas etapas. Na 1ª etapa (12 semanas), a carboplatina e o paclitaxel são aplicados semanalmente, e o pembrolizumabe a cada 21 dias. Na 2ª etapa (4 ciclos), a doxorrubicina e a ciclofosfamida são aplicadas a cada 21 dias, mantendo o pembrolizumabe a cada 21 dias. Após a cirurgia, o pembrolizumabe pode ser continuado, conforme orientação médica. "+CONSULTAVAR,nv:1},
    {p:ENF},{p:EFEITOS(true)},{p:IMUNO,nv:1},{p:CUIDADOS},{alerta:ALERTA_IO},CONTATOS]),
  RASC("tdxd","Orientações – Trastuzumabe deruxtecana seguido de THP com Paclitaxel","t-dxd tdxd trastuzumabe deruxtecana enhertu destiny breast 11 db-11 thp pertuzumabe",[
    {p:INTRO_B},{p:MEDS_TXT},
@@ -223,7 +224,7 @@ DOCS.push(
  RASC("thp","Orientações – THP com Paclitaxel (Paclitaxel + Pertuzumabe + Trastuzumabe)","thp paclitaxel trastuzumabe pertuzumabe her2",[
    {p:INTRO_B},{p:MEDS_TXT},
    {meds:[{g:"QUIMIOTERAPIA",i:["1) Paclitaxel (por via venosa)"]},{g:"TERAPIA-ALVO",i:["2) Pertuzumabe + Trastuzumabe – Phesgo® (injeção subcutânea, sob a pele)"]}]},
-   {p:"O paclitaxel é aplicado semanalmente, e o Phesgo® (pertuzumabe + trastuzumabe) a cada 21 dias, por injeção subcutânea na coxa, que leva poucos minutos; após a aplicação, você ficará em observação por um curto período. "+CONSULTA3,nv:1},
+   {p:"O paclitaxel é aplicado semanalmente, e o Phesgo® (pertuzumabe + trastuzumabe) a cada 21 dias, por injeção subcutânea na coxa, que leva poucos minutos; após a aplicação, você ficará em observação por um curto período. "+CONSULTAVAR,nv:1},
    {p:ENF},{p:EFEITOS(false)},...FIM]),
  RASC("thpd","Orientações – THP com Docetaxel (Docetaxel + Pertuzumabe + Trastuzumabe)","thp docetaxel pertuzumabe trastuzumabe phesgo her2",[
    {p:INTRO_B},{p:MEDS_TXT},
@@ -234,7 +235,7 @@ DOCS.push(
 
 {const k=DOCS.find(d=>d.id==="kn522");
  DOCS.push({...k,id:"kn522dd",titulo:"Orientações – KEYNOTE-522 dose densa: Carboplatina + Paclitaxel + Pembrolizumabe, seguidos de AC a cada 14 dias + Pembrolizumabe",busca:k.busca+" dose densa 14",
-  corpo:k.corpo.map(b=>b.p&&b.p.startsWith("O tratamento é feito em duas etapas")?{p:"O tratamento é feito em duas etapas. Na 1ª etapa (12 semanas), a carboplatina e o paclitaxel são aplicados semanalmente, e o pembrolizumabe a cada 21 dias. Na 2ª etapa (4 ciclos), a doxorrubicina e a ciclofosfamida são aplicadas a cada 14 dias (dose densa), mantendo o pembrolizumabe a cada 21 dias. Após a cirurgia, o pembrolizumabe pode ser continuado, conforme orientação médica. Você terá consultas médicas a cada 3 semanas na 1ª etapa e a cada 2 semanas na 2ª etapa, e deverá fazer também um exame laboratorial de sangue (solicitado a cada consulta médica).",nv:1}:b)});}
+  corpo:k.corpo.map(b=>b.p&&b.p.startsWith("O tratamento é feito em duas etapas")?{p:"O tratamento é feito em duas etapas. Na 1ª etapa (12 semanas), a carboplatina e o paclitaxel são aplicados semanalmente, e o pembrolizumabe a cada 21 dias. Na 2ª etapa (4 ciclos), a doxorrubicina e a ciclofosfamida são aplicadas a cada 14 dias (dose densa), mantendo o pembrolizumabe a cada 21 dias. Após a cirurgia, o pembrolizumabe pode ser continuado, conforme orientação médica. Você terá consultas médicas e exames laboratoriais de sangue periódicos, conforme orientação da equipe médica.",nv:1}:b)});}
 {const k=DOCS.find(d=>d.id==="tdxd");
  DOCS.push({...k,id:"tdxdd",titulo:"Orientações – Trastuzumabe deruxtecana seguido de THP (Docetaxel + Pertuzumabe + Trastuzumabe)",busca:k.busca+" docetaxel",
   corpo:k.corpo.map(b=>b.meds?{meds:[b.meds[0],{g:b.meds[1].g,i:["2) Docetaxel (por via venosa)",b.meds[1].i[1]]}]}
