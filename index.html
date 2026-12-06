@@ -109,6 +109,7 @@ main{padding:28px max(3vw,16px) 48px;display:flex;flex-direction:column;align-it
 @page celand{size:A4 landscape;margin:0}
 .loc{display:grid;grid-template-columns:1fr 1fr;gap:6px}.loc label{display:flex;align-items:center;justify-content:center;gap:6px;min-height:42px;border:1px solid var(--line);border-radius:8px;background:var(--panel);cursor:pointer;font-size:15px}.loc label:has(input:checked){border-color:var(--teal);color:light-dark(#00777c,#7fe3e7);font-weight:600}.loc input{accent-color:var(--teal)}
 .doc small.tg{font-size:11px;color:var(--teal)}
+.bd:has(> p:only-child){min-height:120mm}
 .ata{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}.ata .b{font-size:13px;min-height:40px;padding:0 4px}
 .bd .sol{margin-top:2mm}.bd .sol b{color:var(--slate)}.bd .sol ul{columns:2;margin:2mm 0 0;padding-left:5mm;line-height:1.8}
 .bd .kv{margin:1mm 0 5mm;line-height:1.7}.bd .kv b{font-weight:600;color:var(--slate)}.sheet.adm .pt .n{visibility:hidden}.sheet.adm .bd p{text-indent:12mm;line-height:1.75;margin-bottom:3mm}
@@ -643,6 +644,11 @@ DOCS.push(
    CONTATO_PROF]}
 );
 
+/* ---------- EM BRANCO (06/12/2026): escrever direto na folha ---------- */
+DOCS.push(
+ {id:"branco-rx",cat:"receita",local:true,menu:["Em branco"],lista:"Receita em branco",titulo:"Receita",busca:"receita em branco livre receituário",rev:"06/12/2026",nota:"Clique na folha, abaixo da data, e escreva a receita.",corpo:[{p:"\u00a0"}]},
+ {id:"branco-ex",cat:"exame",local:true,menu:["Em branco"],lista:"Pedido de exame em branco",titulo:"Solicitação de exame",busca:"pedido exame em branco imagem tomografia pet ressonância livre",rev:"06/12/2026",nota:"Clique na folha, depois de \"Indicação:\" e de \"Solicito:\", e escreva.",corpo:[{kv:[["Indicação","\u00a0"],["Solicito","\u00a0"]]}]});
+
 /* ---------- EXAMES LABORATORIAIS (06/12/2026) ---------- */
 const LAB_GERAL=["Hemograma completo","Glicose","Ureia","Creatinina","Sódio","Potássio","Magnésio","Cálcio","TGO (AST)","TGP (ALT)","Fosfatase alcalina","Gama-GT","Bilirrubina total e frações"];
 const LAB_MAIS=["Colesterol total e frações","Hemoglobina glicada","TSH","T4 livre"];
@@ -731,7 +737,7 @@ function dataExtenso(){const v=$("data").value;if(!v)return"";const[a,m,d]=v.spl
 const SITIOS=["Mama","Gastrointestinal","Suporte"];
 function ordSit(ds){if(!ds.some(d=>d.sitio))return ds;let out=[];for(const st of SITIOS){const g=ds.filter(d=>(d.sitio||"Mama")===st);g.forEach((d,i)=>out.push(Object.assign({},d,{sub:i?"":st})))}return out}
 const abertos=new Set();
-const MENU_ORD=["Orientações de quimioterapia","Receitas","Por esquema","Sintomáticos","Pedidos de exames","Administrativos","Gratuidade de transporte (INCA)","Mama","Gastrointestinal","Dor","Neuropatia","Náusea","Humor, sono e fogachos","Saúde óssea","Saúde vaginal"];
+const MENU_ORD=["Em branco","Orientações de quimioterapia","Receitas","Por esquema","Sintomáticos","Pedidos de exames","Administrativos","Gratuidade de transporte (INCA)","Mama","Gastrointestinal","Dor","Neuropatia","Náusea","Humor, sono e fogachos","Saúde óssea","Saúde vaginal"];
 function caminho(d){if(d.menu)return d.menu;const c=(CATS.find(x=>x.id===d.cat)||{}).nome;
   if(d.cat==="orient")return["Orientações de quimioterapia",d.sitio||"Mama"];if(d.cat==="receita")return["Receitas","Por esquema",d.sitio||"Mama"];return[c]}
 function btnDoc(d){if(d.href)return'<a class="doc" href="'+esc(d.href)+'" target="_blank" rel="noopener">'+esc(d.lista)+' <small class="tg">'+esc(d.tag)+'</small></a>';return'<button class="doc" type="button" data-id="'+esc(d.id)+'" aria-current="'+(d.id===atual)+'">'+esc((d.lista||d.titulo).replace(/^(Orientações|Receita) – /,"").replace(/^Declaração para /,"").replace(/^./,c=>c.toUpperCase()))+(d.tag?' <small class="tg">'+esc(d.tag)+'</small>':"")+(d.rascunho?' <small>rascunho</small>':"")+'</button>'}
