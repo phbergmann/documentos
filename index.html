@@ -474,6 +474,12 @@ function montaRx(o){
 for(const o of DOCS.filter(d=>d.cat==="orient").slice())
   DOCS.push({id:"rx-"+o.id,cat:"receita",sitio:o.sitio,base:o.id,titulo:"Receita – "+o.titulo.replace(/^Orientações – /,""),busca:o.busca+" receita",rev:"rascunho",rascunho:true,corpo:[]});
 
+/* ---------- APROVAÇÃO 06/12/2026: Dr. Pedro aprovou todos os modelos acima (revisa ao usar com cada paciente) ---------- */
+{const APROV="06/12/2026";
+ for(const d of DOCS){if(!d.rascunho)continue;d.rascunho=false;d.rev=APROV;
+  d.corpo=d.corpo.map(b=>{const c={...b};delete c.nv;if(c.alerta)c.alerta=c.alerta.map(x=>typeof x==="string"?x:x.t);return c})}
+ for(const k in RX){if(k==="sos")RX.sos=RX.sos.map(x=>x.slice(0,2));else RX[k]=RX[k].slice(0,2)}}
+
 /* ================= TELA ================= */
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
