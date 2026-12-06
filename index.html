@@ -628,6 +628,10 @@ DOCS.push(
    CONTATO_PROF]}
 );
 
+/* ---------- RECEITAS DE SUPORTE (06/12/2026) ---------- */
+DOCS.push({id:"rx-compressao",cat:"receita",sitio:"Suporte",titulo:"Receita – Compressão para prevenção de neuropatia (taxanos)",busca:"luva meia compressão neuropatia taxano paclitaxel docetaxel polar receita",rev:"06/12/2026",
+ corpo:[{via:"USO EXTERNO",rxs:[["Luva de procedimento (látex ou nitrílica) um tamanho menor que o habitual","Usar nas duas mãos, começando 30 minutos antes e durante toda a aplicação da quimioterapia."],["Meia de compressão até a panturrilha","Usar nos dois pés, começando 30 minutos antes e durante toda a aplicação da quimioterapia."]]}]});
+
 /* ---------- PEDIDOS DE EXAMES (06/12/2026) ---------- */
 ADM_CAMPOS.indic={l:"Indicação (opcional)",t:"text",ph:"ex.: Pré-tratamento com fluoropirimidina"};
 DOCS.push({id:"ex-dpyd",cat:"exame",titulo:"Solicitação de exame",lista:"Pesquisa de polimorfismos no gene DPYD",busca:"dpyd dpd fluoropirimidina 5-fu capecitabina farmacogenética polimorfismo exame pedido",rev:"06/12/2026",
@@ -654,7 +658,7 @@ try{const s=localStorage.getItem("pb-doc");if(s&&DOCS.some(d=>d.id===s))atual=s}
 const hoje=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 $("data").value=hoje();
 function dataExtenso(){const v=$("data").value;if(!v)return"";const[a,m,d]=v.split("-").map(Number);return"Rio de Janeiro, "+d+" de "+MESES[m-1]+" de "+a}
-const SITIOS=["Mama","Gastrointestinal"];
+const SITIOS=["Mama","Gastrointestinal","Suporte"];
 function ordSit(ds){if(!ds.some(d=>d.sitio))return ds;let out=[];for(const st of SITIOS){const g=ds.filter(d=>(d.sitio||"Mama")===st);g.forEach((d,i)=>out.push(Object.assign({},d,{sub:i?"":st})))}return out}
 const abertos=new Set();
 function btnDoc(d){return'<button class="doc" type="button" data-id="'+esc(d.id)+'" aria-current="'+(d.id===atual)+'">'+esc((d.lista||d.titulo).replace(/^(Orientações|Receita) – /,"").replace(/^Declaração para /,"").replace(/^./,c=>c.toUpperCase()))+(d.rascunho?' <small>rascunho</small>':d.aviso?' <small>revisar</small>':"")+'</button>'}
@@ -674,7 +678,7 @@ function lista(){
 }
 $("list").addEventListener("toggle",e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k||$("q").value.trim())return;if(e.target.open)abertos.add(k);else abertos.delete(k)},true);
 function bloco(b){
-  if(b.rxs)return'<div class="rxh">USO ORAL</div>'+b.rxs.map((x,i)=>'<div class="rxi"><div class="rxn"><b>'+(i+1)+') '+esc(x[0])+'</b><span></span></div><div class="rxp">'+esc(x[1])+'</div></div>').join("");
+  if(b.rxs)return'<div class="rxh">'+esc(b.via||"USO ORAL")+'</div>'+b.rxs.map((x,i)=>'<div class="rxi"><div class="rxn"><b>'+(i+1)+') '+esc(x[0])+'</b><span></span></div><div class="rxp">'+esc(x[1])+'</div></div>').join("");
   if(b.h)return'<div class="sh">'+esc(b.h)+"</div>";
   if(b.ctt)return'<p class="ctp">'+esc(b.ctt)+"</p>";
   if(b.kv)return'<div class="kv">'+b.kv.map(x=>"<div><b>"+esc(x[0])+":</b> "+esc(x[1])+"</div>").join("")+"</div>";
@@ -690,7 +694,7 @@ function bloco(b){
 function render(){
   const d=DOCS.find(x=>x.id===atual);
   $("ttl").textContent=d.titulo;
-  const corpo=d.cat==="receita"?montaRx({id:d.base}):d.gera?d.gera(Object.assign({nome:$("nome").value},admV)):d.corpo;
+  const corpo=d.cat==="receita"&&d.base?montaRx({id:d.base}):d.gera?d.gera(Object.assign({nome:$("nome").value},admV)):d.corpo;
   $("sheet").classList.toggle("adm",!!d.gera&&d.cat==="adm");$("sheet").classList.toggle("denso",!!d.denso);$("sheet").classList.toggle("simples",!!d.simples);document.querySelector(".sg").textContent=d.simples?"Dr. Pedro Bergmann – CRM-RJ 52-99775-7":"Dr. Pedro Bergmann – Oncologia Clínica – CRM-RJ 52-99775-7 – RQE 58158";document.querySelectorAll(".inca button.doc").forEach(b=>b.setAttribute("aria-current",b.dataset.id===atual));admPainel(d);
   $("bd").innerHTML=corpo.map(bloco).join("");
   rxPainel(d);
@@ -709,7 +713,7 @@ function caber(){
 }
 addEventListener("beforeprint",caber);
 try{document.fonts.ready.then(caber)}catch(e){}
-function rxPainel(d){const el=$("rxctl");if(d.cat!=="receita"){el.hidden=true;return}
+function rxPainel(d){const el=$("rxctl");if(d.cat!=="receita"||!d.base){el.hidden=true;return}
   el.hidden=false;const t=tierDe(d.base),m=rxModo[d.base]||modoPadrao(d.base);
   el.innerHTML='<label class="f" for="rxm">Antieméticos (potencial emetogênico: '+esc(TIERN[t])+')</label><select id="rxm">'+Object.keys(MODOS).map(k=>'<option value="'+k+'"'+(k===m?" selected":"")+'>'+esc(MODOS[k])+'</option>').join("")+'</select>';
   $("rxm").onchange=e=>{rxModo[d.base]=e.target.value;render()};}
