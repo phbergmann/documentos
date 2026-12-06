@@ -450,16 +450,18 @@ const RX={
  sos:[[ONDA,"Tomar 1 comprimido de 6/6 h se tiver NÁUSEAS ou VÔMITOS"],["Nistatina","Bochechar 10 ml 4 vezes ao dia se tiver AFTAS (MUCOSITE)"],["Macrogol (Muvinlax®) sachê","Dissolver 1 sachê em 125 ml de água e tomar 1 a 2 vezes ao dia se tiver PRISÃO DE VENTRE (até 3 vezes ao dia, se necessário)",1],["Bisacodil (Dulcolax®) 5 mg","Tomar 1 comprimido à noite se não evacuar em 2 a 3 dias, mesmo usando o macrogol",1],["Loperamida 2 mg","Tomar 2 comprimidos após o primeiro episódio de DIARREIA e, depois, 1 comprimido após cada novo episódio (no máximo 8 comprimidos por dia). Avisar se a diarreia persistir"]]
 };
 const MODOS={min:"Sem antiemético fixo (só SOS)",olz:"Olanzapina (sem corticoide pós)",dexa:"Corticoide + ondansetrona pós",dexaolz:"Corticoide + olanzapina"};
-const TIER={alto:["ac","ac21","kn522","kn522dd","cisgem","cgp","cgd","tdxdd","folfirinox","folfoxiri"],
- moderado:["tc","tchp","carbogem","cp12","cp28","folfox","folfox-nivo","folfiri","flot","capox","capox-nivo","dato","saci"],
+const TIER={alto:["ac","ac21","kn522","kn522dd","cisgem","cgp","cgd","tdxdd","dato","folfirinox","folfoxiri"],
+ moderado:["tc","tchp","carbogem","cp12","cp28","folfox","folfox-nivo","folfiri","flot","capox","capox-nivo","saci"],
  baixo:["pacli","pacli-h","thp","thpd","doce","eribulina","tdm1","gnp3","gnp2","pacli-ram"]};
 const TIERN={alto:"alto",moderado:"moderado",baixo:"baixo",oral:"oral/mínimo"};
 const tierDe=id=>Object.keys(TIER).find(k=>TIER[k].includes(id))||"oral";
-const MODO0={alto:"dexaolz",moderado:"olz",baixo:"min",oral:"min"};
+const MODO0={alto:"olz",moderado:"olz",baixo:"min",oral:"min"};
+const MODO_ID={tdxdd:"dexaolz",dato:"dexaolz"}; /* T-DXd e Dato-DXd: dexa + olanzapina (náusea importante, pouca evidência sem dexa) */
+const modoPadrao=id=>MODO_ID[id]||MODO0[tierDe(id)];
 const DOCE_IDS=["tc","tchp","thpd","doce","tdxdd","flot"],PACLI_PRE=["cp12","cp28"],CAPE_IDS=["capealt","cape21","capox","capox-nivo"];
 let rxModo={};
 function montaRx(o){
-  const modo=rxModo[o.id]||MODO0[tierDe(o.id)],oral=[],top=[];
+  const modo=rxModo[o.id]||modoPadrao(o.id),oral=[],top=[];
   if(DOCE_IDS.includes(o.id))oral.push(RX.dexaDoce);
   else if(PACLI_PRE.includes(o.id))oral.push(RX.dexaPacli,RX.fenergan);
   else if(modo==="dexa"||modo==="dexaolz")oral.push(RX.dexaPos);
@@ -527,7 +529,7 @@ function caber(){
 addEventListener("beforeprint",caber);
 try{document.fonts.ready.then(caber)}catch(e){}
 function rxPainel(d){const el=$("rxctl");if(d.cat!=="receita"){el.hidden=true;return}
-  el.hidden=false;const t=tierDe(d.base),m=rxModo[d.base]||MODO0[t];
+  el.hidden=false;const t=tierDe(d.base),m=rxModo[d.base]||modoPadrao(d.base);
   el.innerHTML='<label class="f" for="rxm">Antieméticos (potencial emetogênico: '+esc(TIERN[t])+')</label><select id="rxm">'+Object.keys(MODOS).map(k=>'<option value="'+k+'"'+(k===m?" selected":"")+'>'+esc(MODOS[k])+'</option>').join("")+'</select>';
   $("rxm").onchange=e=>{rxModo[d.base]=e.target.value;render()};}
 function cab(){$("pnome").textContent=$("nome").value.trim();$("pdata").textContent=dataExtenso()}
