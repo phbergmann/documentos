@@ -109,6 +109,8 @@ main{padding:28px max(3vw,16px) 48px;display:flex;flex-direction:column;align-it
 @page celand{size:A4 landscape;margin:0}
 .loc{display:grid;grid-template-columns:1fr 1fr;gap:6px}.loc label{display:flex;align-items:center;justify-content:center;gap:6px;min-height:42px;border:1px solid var(--line);border-radius:8px;background:var(--panel);cursor:pointer;font-size:15px}.loc label:has(input:checked){border-color:var(--teal);color:light-dark(#00777c,#7fe3e7);font-weight:600}.loc input{accent-color:var(--teal)}
 .doc small.tg{font-size:11px;color:var(--teal)}
+.ata{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}.ata .b{font-size:13px;min-height:40px;padding:0 4px}
+.bd .sol{margin-top:2mm}.bd .sol b{color:var(--slate)}.bd .sol ul{columns:2;margin:2mm 0 0;padding-left:5mm;line-height:1.8}
 .bd .kv{margin:1mm 0 5mm;line-height:1.7}.bd .kv b{font-weight:600;color:var(--slate)}.sheet.adm .pt .n{visibility:hidden}.sheet.adm .bd p{text-indent:12mm;line-height:1.75;margin-bottom:3mm}
 #admctl textarea{width:100%;font:inherit;font-size:15px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink);resize:vertical}#admctl input[type=number],#admctl input[type=time]{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink);min-height:44px}
 #admctl{display:flex;flex-direction:column;gap:10px}#admctl .ck{display:grid;grid-template-columns:1fr 1fr;gap:2px 8px;font-size:14px}#admctl .ck label{display:flex;gap:6px;align-items:center;min-height:30px}
@@ -641,6 +643,24 @@ DOCS.push(
    CONTATO_PROF]}
 );
 
+/* ---------- EXAMES LABORATORIAIS (06/12/2026) ---------- */
+const LAB_GERAL=["Hemograma completo","Glicose","Ureia","Creatinina","Sódio","Potássio","Magnésio","Cálcio","TGO (AST)","TGP (ALT)","Fosfatase alcalina","Gama-GT","Bilirrubina total e frações"];
+const LAB_MAIS=["Colesterol total e frações","Hemoglobina glicada","TSH","T4 livre"];
+Object.assign(ADM_CAMPOS,{
+ labAt:{l:"Atalhos",t:"atalho",o:[["hemo","Só hemograma"],["geral","Geral"],["tudo","Geral + extras"]],
+  f:v=>{admV.labs=v==="hemo"?["Hemograma completo"]:v==="geral"?LAB_GERAL.slice():LAB_GERAL.concat(LAB_MAIS)}},
+ labs:{l:"Exames",t:"chk",o:LAB_GERAL.concat(LAB_MAIS)},
+ labOutro:{l:"Outros exames (separe por vírgula; dá também para editar a lista direto na folha)",t:"text",ph:"ex.: CEA, CA 15-3, vitamina D"},
+ labInd:{l:"Indicação",t:"sel",o:[["qu","QUIMIOTERAPIA – URGENTE!"],["ac","Acompanhamento oncológico"],["outra","Outra (digite abaixo)"]]},
+ labIndic:{l:"Outra indicação",t:"text",ph:"ex.: Avaliação pré-tratamento"}
+});
+DOCS.push({id:"ex-lab",cat:"exame",local:true,titulo:"Solicitação de exames",lista:"Exames laboratoriais (sangue)",busca:"exames laboratoriais sangue hemograma bioquímica função renal hepática eletrólitos tsh pedido",rev:"06/12/2026",
+ campos:["labInd","labIndic","labAt","labs","labOutro"],
+ gera:v=>{const it=v.word?LAB_GERAL.concat(LAB_MAIS).map(x=>"(   ) "+x):(v.labs||[]).slice();
+  if(v.labOutro&&v.labOutro.trim())it.push(...v.labOutro.split(",").map(x=>x.trim()).filter(Boolean));
+  const io=v.labInd||"qu",ind=io==="outra"?(v.labIndic||"").trim():io==="ac"?"Acompanhamento oncológico":"QUIMIOTERAPIA – URGENTE!";
+  return[{kv:[["Indicação",v.word?"(   ) QUIMIOTERAPIA – URGENTE!   (   ) Acompanhamento oncológico   (   ) "+_(20):ind||_(30)]]},{sol:it.length?it:[_(30)]}]}});
+
 /* ---------- RECEITAS DE SUPORTE (06/12/2026) ---------- */
 DOCS.push({id:"rx-compressao",cat:"receita",local:true,menu:["Receitas","Sintomáticos","Neuropatia"],lista:"Luva e meia de compressão (taxanos)",titulo:"Receita – Compressão para prevenção de neuropatia (taxanos)",busca:"luva meia compressão neuropatia taxano paclitaxel docetaxel polar receita",rev:"06/12/2026",
  corpo:[{via:"USO EXTERNO",rxs:[["Luva de procedimento (látex ou nitrílica) um tamanho menor que o habitual","Usar nas duas mãos, começando 30 minutos antes e durante toda a aplicação da quimioterapia."],["Meia de compressão até a panturrilha","Usar nos dois pés, começando 30 minutos antes e durante toda a aplicação da quimioterapia."]]}]});
@@ -736,6 +756,7 @@ function bloco(b){
     '<div class="cepr"><div class="cet">Prescrição</div><div class="rxh">'+esc(c.via)+'</div>'+c.itens.map((x,i)=>'<div class="rxi"><div class="rxn"><b>'+(i+1)+') '+esc(x[0])+'</b><span></span><b>'+esc(x[1])+'</b></div><div class="rxp">'+esc(x[2])+'</div></div>').join("")+'</div>'+
     '<div class="cesg"><div>Data: <span class="ce-data">'+esc(dataExtenso())+'</span></div><div class="cesl">'+esc(c.presc)+'<small>Identificação e assinatura do prescritor</small></div></div>'+
     '<div class="cebox"><div class="cet">Identificação do comprador</div>'+ln("Nome completo")+ln("CPF ou, se estrangeiro, passaporte nº")+ln("Endereço completo")+'<div class="ceg">'+ln("Cidade")+ln("UF")+ln("Telefone")+'</div></div>'}
+  if(b.sol)return'<div class="sol"><b>Solicito:</b><ul>'+b.sol.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul></div>';
   if(b.rxs)return'<div class="rxh">'+esc(b.via||"USO ORAL")+'</div>'+b.rxs.map((x,i)=>'<div class="rxi"><div class="rxn"><b>'+(i+1)+') '+esc(x[0])+'</b><span></span></div><div class="rxp">'+esc(x[1])+'</div></div>').join("");
   if(b.h)return'<div class="sh">'+esc(b.h)+"</div>";
   if(b.ctt)return'<p class="ctp">'+esc(b.ctt)+"</p>";
@@ -782,17 +803,19 @@ function rxPainel(d){const el=$("rxctl");if(d.cat!=="receita"||!d.base){el.hidde
   el.innerHTML='<label class="f" for="rxm">Antieméticos (potencial emetogênico: '+esc(TIERN[t])+')</label><select id="rxm">'+Object.keys(MODOS).map(k=>'<option value="'+k+'"'+(k===m?" selected":"")+'>'+esc(MODOS[k])+'</option>').join("")+'</select>';
   $("rxm").onchange=e=>{rxModo[d.base]=e.target.value;render()};}
 let LOCAL="priv";try{LOCAL=localStorage.getItem("pb-local")||"priv"}catch(e){}
-let admV={trat:[]},admFeito="";
+let admV={trat:[],labs:["Hemograma completo"]},admFeito="";
 function admPainel(d){const el=$("admctl");if(!d.gera){el.hidden=true;admFeito="";return}
   el.hidden=false;if(admFeito===d.id)return;admFeito=d.id;
   el.innerHTML=d.campos.map(k=>{const c=ADM_CAMPOS[k],v=admV[k]||"";
     if(c.t==="sel")return'<div><label class="f" for="a-'+k+'">'+esc(c.l)+'</label><select id="a-'+k+'" data-k="'+k+'">'+c.o.map(o=>'<option value="'+o[0]+'"'+(o[0]===v?" selected":"")+'>'+esc(o[1])+'</option>').join("")+'</select></div>';
     if(c.t==="area")return'<div><label class="f" for="a-'+k+'">'+esc(c.l)+'</label><textarea id="a-'+k+'" data-k="'+k+'" rows="3" placeholder="'+esc(c.ph||"")+'">'+esc(v)+'</textarea></div>';
     if(c.t==="one")return'<label style="display:flex;gap:8px;align-items:center;font-size:14px;min-height:36px"><input type="checkbox" data-k="'+k+'" data-one="1"'+(v?" checked":"")+'> '+esc(c.l)+'</label>';
-    if(c.t==="chk")return'<div><span class="f" style="display:block;font-size:13px;font-weight:600;color:var(--mute)">'+esc(c.l)+'</span><div class="ck">'+c.o.map(o=>'<label><input type="checkbox" data-k="'+k+'" value="'+o+'"'+((admV.trat||[]).includes(o)?" checked":"")+'> '+esc(o)+'</label>').join("")+'</div></div>';
+    if(c.t==="atalho")return'<div><span class="f" style="display:block;font-size:13px;font-weight:600;color:var(--mute);margin-bottom:5px">'+esc(c.l)+'</span><div class="ata">'+c.o.map(o=>'<button type="button" class="b" data-atalho="'+k+'" data-v="'+o[0]+'">'+esc(o[1])+'</button>').join("")+'</div></div>';
+    if(c.t==="chk")return'<div><span class="f" style="display:block;font-size:13px;font-weight:600;color:var(--mute)">'+esc(c.l)+'</span><div class="ck">'+c.o.map(o=>'<label><input type="checkbox" data-k="'+k+'" value="'+o+'"'+((admV[k]||[]).includes(o)?" checked":"")+'> '+esc(o)+'</label>').join("")+'</div></div>';
     return'<div><label class="f" for="a-'+k+'">'+esc(c.l)+'</label><input id="a-'+k+'" data-k="'+k+'" type="'+c.t+'" autocomplete="off" placeholder="'+esc(c.ph||"")+'" value="'+esc(v)+'"></div>'}).join("");}
+$("admctl").addEventListener("click",e=>{const b=e.target.closest("button[data-atalho]");if(!b)return;const c=ADM_CAMPOS[b.dataset.atalho];c.f(b.dataset.v);admFeito="";render()});
 $("admctl").addEventListener("input",e=>{const t=e.target,k=t.dataset.k;if(!k)return;
-  if(t.dataset.one)admV[k]=t.checked;else if(t.type==="checkbox")admV.trat=[...$("admctl").querySelectorAll('input[type=checkbox]:checked')].map(x=>x.value);else admV[k]=t.value;render()});
+  if(t.dataset.one)admV[k]=t.checked;else if(t.type==="checkbox")admV[k]=[...$("admctl").querySelectorAll('input[type=checkbox][data-k="'+k+'"]:checked')].map(x=>x.value);else admV[k]=t.value;render()});
 function cab(){if(document.activeElement!==$("pnome"))$("pnome").textContent=$("nome").value.trim();$("pdata").textContent=dataExtenso();document.querySelectorAll("#sheet .ce-data").forEach(e=>e.textContent=dataExtenso());via2()}
 function aviso(t){const m=$("msg");m.textContent=t;m.classList.toggle("on",!!t)}
 $("list").addEventListener("click",e=>{const b=e.target.closest(".doc");if(!b)return;atual=b.dataset.id;try{localStorage.setItem("pb-doc",atual)}catch(x){}render()});
