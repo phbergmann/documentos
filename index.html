@@ -633,6 +633,8 @@ ADM_CAMPOS.indic={l:"Indicação (opcional)",t:"text",ph:"ex.: Pré-tratamento c
 DOCS.push({id:"ex-dpyd",cat:"exame",titulo:"Solicitação de exame",lista:"Pesquisa de polimorfismos no gene DPYD",busca:"dpyd dpd fluoropirimidina 5-fu capecitabina farmacogenética polimorfismo exame pedido",rev:"06/12/2026",
  campos:["cid","indic"],
  gera:v=>[{kv:[["Solicito","Pesquisa de polimorfismos no gene DPYD"],["CID 10",vv(v.cid,8)]].concat(v.indic&&v.indic.trim()?[["Indicação",v.indic.trim()]]:v.word?[["Indicação",_(40)]]:[])}]});
+DOCS.push({id:"ex-molec",cat:"exame",titulo:"Liberação de material para análise molecular",busca:"análise molecular lâminas blocos anatomia patológica patologia liberação material ngs",rev:"06/12/2026",
+ corpo:[{p:"Ao laboratório de anatomia patológica, solicito fornecer lâminas e/ou blocos do(a) paciente acima para que seja realizada a análise molecular."},{p:"Paciente ciente da solicitação."}]});
 
 /* ---------- INCA (06/12/2026): receitas e pedidos simples, sem papel timbrado ---------- */
 DOCS.push(
