@@ -372,6 +372,9 @@ DOCS.push(
 /* ---------- mama: anticorpos conjugados e orais (06/12/2026, rascunhos) ---------- */
 const FULV="O fulvestranto, quando indicado, é aplicado em duas injeções intramusculares (uma em cada nádega) nos dias 1, 15 e 29 e, depois, a cada 28 dias.";
 const HORMO_L=" Da hormonioterapia, os mais comuns são ondas de calor, dores nas articulações e, com o fulvestranto, dor no local da injeção";
+const HORMO_IA=" Da hormonioterapia, os mais comuns são ondas de calor e dores nas articulações";
+const HORMO_F=" Do fulvestranto, o mais comum é dor no local da injeção";
+const FULVF="O fulvestranto é aplicado em duas injeções intramusculares (uma em cada nádega), no consultório ou na clínica, nos dias 1, 15 e 29 e, depois, a cada 28 dias. A aplicação é rápida; pode haver dor ou endurecimento no local por alguns dias. Se você usa anticoagulante, avise a equipe antes.";
 const NOVOINT="Avise a equipe antes de começar qualquer medicamento novo, inclusive fitoterápicos e chás, pois alguns interferem nesses remédios.";
 const EVERO_AT="As aftas e feridas na boca são o efeito mais frequente do everolimo: faça bochechos com o enxaguante prescrito (à base de corticoide), 4 vezes ao dia, desde o primeiro dia, e evite alimentos ácidos ou apimentados. O everolimo também pode aumentar a glicose e o colesterol (acompanhamos com exames) e, raramente, causar inflamação nos pulmões: comunique tosse nova ou falta de ar. "+NOVOINT;
 const EVERO_L="aftas e feridas na boca (mucosite), cansaço, manchas ou coceira na pele, diarreia, diminuição do apetite, inchaço, tosse, aumento da glicose e do colesterol e alteração em outros exames laboratoriais";
@@ -389,24 +392,34 @@ DOCS.push(
   sched:"O ribociclibe é tomado uma vez ao dia, sempre no mesmo horário, durante 21 dias seguidos, seguidos de 7 dias de pausa (ciclo de 28 dias), por 3 anos. O inibidor de aromatase é tomado todos os dias, sem pausa, por pelo menos 5 anos. Se você ainda menstrua, ou em homens, também pode ser necessária uma injeção para bloqueio hormonal, conforme orientação médica. A dose exata está na receita médica. "+CONSULTAVAR,
   lista:"cansaço, náuseas, queda das células de defesa e alteração das enzimas do fígado e em outros exames laboratoriais, queda de cabelo (geralmente leve), diarreia ou prisão de ventre."+HORMO_L.replace(" e, com o fulvestranto, dor no local da injeção",""),
   at:"O ribociclibe pode alterar o ritmo do coração: faremos eletrocardiogramas no início do tratamento. Nos primeiros meses, os exames de sangue são mais frequentes para acompanhar as células de defesa e o fígado. "+NOVOINT}),
- NOVO({id:"ribo-met",sitio:"Mama",titulo:"Ribociclibe + Hormonioterapia (doença metastática)",busca:"ribociclibe kisqali metastático inibidor de cdk4/6 fulvestranto letrozol",oral:1,noenf:1,
-  meds:[{g:"TERAPIA-ALVO ORAL",i:["1) Ribociclibe (comprimidos, por via oral)"]},{g:"HORMONIOTERAPIA",i:["2) Letrozol, anastrozol (comprimidos) ou fulvestranto (injeção), conforme a receita"]}],
-  sched:"O ribociclibe é tomado uma vez ao dia, sempre no mesmo horário, durante 21 dias seguidos, seguidos de 7 dias de pausa (ciclo de 28 dias). O letrozol ou anastrozol é tomado todos os dias, sem pausa. "+FULV+" A dose exata está na receita médica. "+CONSULTAVAR,
-  lista:"cansaço, náuseas, queda das células de defesa e alteração das enzimas do fígado e em outros exames laboratoriais, queda de cabelo (geralmente leve), diarreia ou prisão de ventre."+HORMO_L,
+ NOVO({id:"ribo-met",sitio:"Mama",titulo:"Ribociclibe + Inibidor de aromatase (doença metastática)",busca:"ribociclibe kisqali metastático inibidor de cdk4/6 letrozol anastrozol",oral:1,noenf:1,
+  meds:[{g:"TERAPIA-ALVO ORAL",i:["1) Ribociclibe (comprimidos, por via oral)"]},{g:"HORMONIOTERAPIA",i:["2) Inibidor de aromatase – letrozol ou anastrozol (comprimidos, por via oral)"]}],
+  sched:"O ribociclibe é tomado uma vez ao dia, sempre no mesmo horário, durante 21 dias seguidos, seguidos de 7 dias de pausa (ciclo de 28 dias). O inibidor de aromatase é tomado todos os dias, sem pausa. Se você ainda menstrua, ou em homens, também pode ser necessária uma injeção para bloqueio hormonal, conforme orientação médica. A dose exata está na receita médica. "+CONSULTAVAR,
+  lista:"cansaço, náuseas, queda das células de defesa e alteração das enzimas do fígado e em outros exames laboratoriais, queda de cabelo (geralmente leve), diarreia ou prisão de ventre."+HORMO_IA,
   at:"O ribociclibe pode alterar o ritmo do coração: faremos eletrocardiogramas no início do tratamento. Nos primeiros meses, os exames de sangue são mais frequentes para acompanhar as células de defesa e o fígado. "+NOVOINT}),
- NOVO({id:"abema",sitio:"Mama",titulo:"Abemaciclibe + Hormonioterapia",busca:"abemaciclibe verzenios monarche inibidor de cdk4/6 fulvestranto",oral:1,noenf:1,
-  meds:[{g:"TERAPIA-ALVO ORAL",i:["1) Abemaciclibe (comprimidos, por via oral)"]},{g:"HORMONIOTERAPIA",i:["2) Conforme a receita (comprimidos ou fulvestranto injetável)"]}],
-  sched:"O abemaciclibe é tomado de 12 em 12 horas, todos os dias, sem pausa. A dose e a forma de ajustá-la serão explicadas na consulta e estão na receita médica. A hormonioterapia oral é tomada todos os dias. "+FULV+" "+CONSULTAVAR,
-  lista:"diarreia, cansaço, náuseas, dor abdominal, diminuição do apetite, queda das células de defesa e alteração em outros exames laboratoriais, e queda de cabelo (geralmente leve)."+HORMO_L,
+ NOVO({id:"abema",sitio:"Mama",titulo:"Abemaciclibe + Hormonioterapia oral",busca:"abemaciclibe verzenios monarche inibidor de cdk4/6 inibidor de aromatase tamoxifeno",oral:1,noenf:1,
+  meds:[{g:"TERAPIA-ALVO ORAL",i:["1) Abemaciclibe (comprimidos, por via oral)"]},{g:"HORMONIOTERAPIA",i:["2) Inibidor de aromatase ou tamoxifeno (comprimidos, por via oral), conforme a receita"]}],
+  sched:"O abemaciclibe é tomado de 12 em 12 horas, todos os dias, sem pausa. A dose e a forma de ajustá-la serão explicadas na consulta e estão na receita médica. A hormonioterapia é tomada todos os dias, sem pausa. Se você ainda menstrua, ou em homens, também pode ser necessária uma injeção para bloqueio hormonal, conforme orientação médica. "+CONSULTAVAR,
+  lista:"diarreia, cansaço, náuseas, dor abdominal, diminuição do apetite, queda das células de defesa e alteração em outros exames laboratoriais, e queda de cabelo (geralmente leve)."+HORMO_IA,
+  at:"A diarreia é o efeito mais comum, principalmente nas primeiras semanas: tenha sempre em casa o remédio para diarreia prescrito, comece a usá-lo ao primeiro sinal de fezes amolecidas, beba bastante líquido e avise a equipe. Avise também se tiver falta de ar, ou inchaço e dor em uma das pernas. "+NOVOINT}),
+ NOVO({id:"fulv-ribo",sitio:"Mama",titulo:"Fulvestranto + Ribociclibe",busca:"fulvestranto ribociclibe kisqali inibidor de cdk4/6 metastático faslodex",oral:1,
+  meds:[{g:"TERAPIA-ALVO ORAL",i:["1) Ribociclibe (comprimidos, por via oral)"]},{g:"HORMONIOTERAPIA",i:["2) Fulvestranto (injeção intramuscular)"]}],
+  sched:"O ribociclibe é tomado uma vez ao dia, sempre no mesmo horário, durante 21 dias seguidos, seguidos de 7 dias de pausa (ciclo de 28 dias). "+FULVF+" A dose exata está na receita médica. "+CONSULTAVAR,
+  lista:"cansaço, náuseas, queda das células de defesa e alteração das enzimas do fígado e em outros exames laboratoriais, queda de cabelo (geralmente leve), diarreia ou prisão de ventre."+HORMO_F,
+  at:"O ribociclibe pode alterar o ritmo do coração: faremos eletrocardiogramas no início do tratamento. Nos primeiros meses, os exames de sangue são mais frequentes para acompanhar as células de defesa e o fígado. "+NOVOINT}),
+ NOVO({id:"fulv-abema",sitio:"Mama",titulo:"Fulvestranto + Abemaciclibe",busca:"fulvestranto abemaciclibe verzenios inibidor de cdk4/6 metastático faslodex",oral:1,
+  meds:[{g:"TERAPIA-ALVO ORAL",i:["1) Abemaciclibe (comprimidos, por via oral)"]},{g:"HORMONIOTERAPIA",i:["2) Fulvestranto (injeção intramuscular)"]}],
+  sched:"O abemaciclibe é tomado de 12 em 12 horas, todos os dias, sem pausa. A dose e a forma de ajustá-la serão explicadas na consulta e estão na receita médica. "+FULVF+" "+CONSULTAVAR,
+  lista:"diarreia, cansaço, náuseas, dor abdominal, diminuição do apetite, queda das células de defesa e alteração em outros exames laboratoriais, e queda de cabelo (geralmente leve)."+HORMO_F,
   at:"A diarreia é o efeito mais comum, principalmente nas primeiras semanas: tenha sempre em casa o remédio para diarreia prescrito, comece a usá-lo ao primeiro sinal de fezes amolecidas, beba bastante líquido e avise a equipe. Avise também se tiver falta de ar, ou inchaço e dor em uma das pernas. "+NOVOINT}),
  NOVO({id:"capi",sitio:"Mama",titulo:"Capivasertibe + Fulvestranto",busca:"capivasertibe truqap fulvestranto capitello akt",oral:1,
   meds:[{g:"TERAPIA-ALVO ORAL",i:["1) Capivasertibe (comprimidos, por via oral)"]},{g:"HORMONIOTERAPIA",i:["2) Fulvestranto (injeção intramuscular)"]}],
-  sched:"O capivasertibe é tomado de 12 em 12 horas durante 4 dias seguidos, com pausa nos 3 dias seguintes, repetindo toda semana. "+FULV.replace(", quando indicado,","")+" A dose exata está na receita médica. "+CONSULTAVAR,
+  sched:"O capivasertibe é tomado de 12 em 12 horas durante 4 dias seguidos, com pausa nos 3 dias seguintes, repetindo toda semana. "+FULVF+" A dose exata está na receita médica. "+CONSULTAVAR,
   lista:"diarreia, manchas ou coceira na pele, náuseas, cansaço, aftas, aumento da glicose no sangue e alteração em outros exames laboratoriais, e dor no local da injeção do fulvestranto",
   at:"O capivasertibe pode aumentar a glicose no sangue: faremos exames de glicemia e, se você tiver diabetes, a equipe deve saber. Avise se tiver muita sede, urina em excesso ou boca seca. Avise também se surgirem manchas ou bolhas na pele e use o remédio para diarreia prescrito se ela começar. "+NOVOINT}),
  NOVO({id:"fulv-evero",sitio:"Mama",titulo:"Fulvestranto + Everolimo",busca:"fulvestranto everolimo afinitor",oral:1,
   meds:[{g:"TERAPIA-ALVO ORAL",i:["1) Everolimo (comprimidos, por via oral)"]},{g:"HORMONIOTERAPIA",i:["2) Fulvestranto (injeção intramuscular)"]}],
-  sched:"O everolimo é tomado uma vez ao dia, sempre no mesmo horário, todos os dias. "+FULV.replace(", quando indicado,","")+" A dose exata está na receita médica. "+CONSULTAVAR,
+  sched:"O everolimo é tomado uma vez ao dia, sempre no mesmo horário, todos os dias. "+FULVF+" A dose exata está na receita médica. "+CONSULTAVAR,
   lista:EVERO_L+", e dor no local da injeção do fulvestranto",at:EVERO_AT}),
  NOVO({id:"exe-evero",sitio:"Mama",titulo:"Exemestano + Everolimo",busca:"exemestano everolimo afinitor bolero",oral:1,noenf:1,
   meds:[{g:"TERAPIA-ALVO ORAL",i:["1) Everolimo (comprimidos, por via oral)"]},{g:"HORMONIOTERAPIA",i:["2) Exemestano (comprimidos, por via oral)"]}],
