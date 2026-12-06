@@ -209,7 +209,7 @@ DOCS.push(
    {meds:[{g:"QUIMIOTERAPIA",i:["1) Carboplatina (por via venosa)","2) Paclitaxel (por via venosa)","3) Doxorrubicina (por via venosa)","4) Ciclofosfamida (por via venosa)"]},{g:"IMUNOTERAPIA",i:["5) Pembrolizumabe (por via venosa)"]}]},
    {p:"O tratamento é feito em duas etapas. Na 1ª etapa (12 semanas), a carboplatina e o paclitaxel são aplicados semanalmente, e o pembrolizumabe a cada 21 dias. Na 2ª etapa (4 ciclos), a doxorrubicina e a ciclofosfamida são aplicadas a cada 21 dias, mantendo o pembrolizumabe a cada 21 dias. Após a cirurgia, o pembrolizumabe pode ser continuado, conforme orientação médica. "+CONSULTA3,nv:1},
    {p:ENF},{p:EFEITOS(true)},{p:IMUNO,nv:1},{p:CUIDADOS},{alerta:ALERTA_IO},CONTATOS]),
- RASC("tdxd","Orientações – Trastuzumabe deruxtecana seguido de THP","t-dxd tdxd trastuzumabe deruxtecana enhertu destiny breast 11 db-11 thp pertuzumabe",[
+ RASC("tdxd","Orientações – Trastuzumabe deruxtecana seguido de THP com Paclitaxel","t-dxd tdxd trastuzumabe deruxtecana enhertu destiny breast 11 db-11 thp pertuzumabe",[
    {p:INTRO_B},{p:MEDS_TXT},
    {meds:[{g:"1ª ETAPA – TERAPIA-ALVO",i:["1) Trastuzumabe deruxtecana (por via venosa)"]},{g:"2ª ETAPA (THP) – QUIMIOTERAPIA E TERAPIA-ALVO",i:["2) Paclitaxel (por via venosa)","3) Pertuzumabe + Trastuzumabe – Phesgo® (injeção subcutânea, sob a pele)"]}]},
    {p:"Na 1ª etapa, o trastuzumabe deruxtecana é aplicado a cada 21 dias, por 4 ciclos. Na 2ª etapa, o paclitaxel é aplicado semanalmente por 12 semanas, e o Phesgo® (pertuzumabe + trastuzumabe) a cada 21 dias, por injeção subcutânea na coxa, que leva poucos minutos; após a aplicação, você ficará em observação por um curto período. "+CONSULTA3,nv:1},
@@ -235,6 +235,10 @@ DOCS.push(
 {const k=DOCS.find(d=>d.id==="kn522");
  DOCS.push({...k,id:"kn522dd",titulo:"Orientações – KEYNOTE-522 dose densa: Carboplatina + Paclitaxel + Pembrolizumabe, seguidos de AC a cada 14 dias + Pembrolizumabe",busca:k.busca+" dose densa 14",
   corpo:k.corpo.map(b=>b.p&&b.p.startsWith("O tratamento é feito em duas etapas")?{p:"O tratamento é feito em duas etapas. Na 1ª etapa (12 semanas), a carboplatina e o paclitaxel são aplicados semanalmente, e o pembrolizumabe a cada 21 dias. Na 2ª etapa (4 ciclos), a doxorrubicina e a ciclofosfamida são aplicadas a cada 14 dias (dose densa), mantendo o pembrolizumabe a cada 21 dias. Após a cirurgia, o pembrolizumabe pode ser continuado, conforme orientação médica. Você terá consultas médicas a cada 3 semanas na 1ª etapa e a cada 2 semanas na 2ª etapa, e deverá fazer também um exame laboratorial de sangue (solicitado a cada consulta médica).",nv:1}:b)});}
+{const k=DOCS.find(d=>d.id==="tdxd");
+ DOCS.push({...k,id:"tdxdd",titulo:"Orientações – Trastuzumabe deruxtecana seguido de THP com Docetaxel",busca:k.busca+" docetaxel",
+  corpo:k.corpo.map(b=>b.meds?{meds:[b.meds[0],{g:b.meds[1].g,i:["2) Docetaxel (por via venosa)",b.meds[1].i[1]]}]}
+   :b.p&&b.p.startsWith("Na 1ª etapa, o trastuzumabe deruxtecana é aplicado")?{p:"Na 1ª etapa, o trastuzumabe deruxtecana é aplicado a cada 21 dias, por 4 ciclos. Na 2ª etapa, o docetaxel (por via venosa) e o Phesgo® (pertuzumabe + trastuzumabe, por injeção subcutânea na coxa, que leva poucos minutos) são aplicados no mesmo dia, a cada 21 dias, por 4 ciclos; após o Phesgo®, você ficará em observação por um curto período. "+CONSULTA3,nv:1}:b)});}
 /* ---------- EFEITOS COLATERAIS INDIVIDUALIZADOS POR ESQUEMA (rascunho 05/12/2026) ---------- */
 const EF=l=>"Os efeitos colaterais principais foram explicados durante a consulta, e podem variar muito. Lembrando que os mais comuns são: "+l+". Siga sempre as orientações de medicamentos fornecidas na receita médica. Qualquer procedimento cirúrgico deve ser previamente comunicado à equipe médica.";
 const MENS="; em mulheres que ainda menstruam, também pode haver alteração ou interrupção da menstruação";
@@ -266,7 +270,7 @@ const EFX={
  "pacli":[L_PACLI,AT_NEURO+PRE],"pacli-h":[L_PACLI,AT_NEURO_C+AT_HER2+PRE],"thp":[L_PACLI,AT_NEURO_C+AT_PERT+AT_HER2_SC+PRE],
  "thpd":[L_TC.replace(MENS,""),AT_DOCE+AT_PERT+AT_HER2_SC+PRE],
  "tchp":[L_TCHP,"A diarreia é o efeito mais frequente deste esquema: siga a receita e avise a equipe se ela for intensa ou persistente (4 ou mais evacuações por dia além do habitual). "+AT_DOCE+AT_HER2_SC+PRE],
- "tc":[L_TC,AT_DOCE+AT_INF+PRE],"kn522":[L_KN,AT_KN+PRE],"kn522dd":[L_KN,AT_KN+" Na 2ª etapa, a cada 14 dias, também é aplicada uma injeção que estimula a produção das células de defesa; ela pode causar dor nos ossos por alguns dias."+PRE],"tdxd":[L_TDXD,AT_TDXD+PRE],
+ "tc":[L_TC,AT_DOCE+AT_INF+PRE],"kn522":[L_KN,AT_KN+PRE],"kn522dd":[L_KN,AT_KN+" Na 2ª etapa, a cada 14 dias, também é aplicada uma injeção que estimula a produção das células de defesa; ela pode causar dor nos ossos por alguns dias."+PRE],"tdxd":[L_TDXD,AT_TDXD+PRE],"tdxdd":[L_TDXD.replace("na 2ª etapa, também dormência ou formigamento nas mãos e pés, alterações nas unhas e diarreia","na 2ª etapa, também inchaço, alterações nas unhas, lacrimejamento, dores musculares e articulares e diarreia"),AT_TDXD.replace("Na 2ª etapa, avise se surgir formigamento nas mãos e nos pés (paclitaxel) ou diarreia persistente (pertuzumabe).","Na 2ª etapa, o docetaxel pode causar inchaço nas pernas, alterações nas unhas e lacrimejamento, e o pertuzumabe pode causar diarreia: avise se forem intensos ou persistentes.")+PRE],
  "cp12":[L_CP,AT_CP+PRE],"cp28":[L_CP,AT_CP+PRE],"cisgem":[L_GEM(" (que podem durar alguns dias após a aplicação)"),AT_CIS],"carbogem":[L_GEM(""),AT_CG]
 };
 const VELHOS=["A cisplatina exige","Durante o tratamento serão feitos exames periódicos","O trastuzumabe deruxtecana pode causar"];
@@ -275,7 +279,7 @@ for(const d of DOCS){const x=EFX[d.id];if(!x)continue;d.rascunho=true;
   const i=d.corpo.findIndex(b=>b.p&&b.p.startsWith("Os efeitos colaterais principais"));
   d.corpo.splice(i,1,{p:EF(x[0]),nv:1},{p:x[1],nv:1});
 }
-{const ORD=["ac","ac21","kn522","kn522dd","pacli","pacli-h","thp","thpd","tchp","tc","tdxd","cp12","cp28","cisgem","carbogem","capealt","cape21"];DOCS.sort((a,b)=>ORD.indexOf(a.id)-ORD.indexOf(b.id))}
+{const ORD=["ac","ac21","kn522","kn522dd","pacli","pacli-h","thp","thpd","tchp","tc","tdxd","tdxdd","cp12","cp28","cisgem","carbogem","capealt","cape21"];DOCS.sort((a,b)=>ORD.indexOf(a.id)-ORD.indexOf(b.id))}
 
 /* ================= TELA ================= */
 const $=id=>document.getElementById(id);
