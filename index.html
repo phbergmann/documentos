@@ -78,6 +78,7 @@ main{padding:28px max(3vw,16px) 48px;display:flex;flex-direction:column;align-it
 .ttl{font:500 12.5pt/1.25 Jost,"Gill Sans","Segoe UI",sans-serif;color:var(--slate);margin:0 0 3mm}
 .pt{display:flex;gap:6mm;justify-content:space-between;align-items:baseline;margin-bottom:4mm;font-size:10pt}
 .pt .n{flex:1;border-bottom:.2mm solid #b9c4c5;padding-bottom:.6mm}
+.pt .d{outline:none}.pt .d:hover,.pt .d:focus{background:#fffbe6}
 .pt .n b{font-weight:600;outline:none;display:inline-block;min-width:40mm}.pt .n b:empty::before{content:attr(data-ph);color:#b0bcbd;font-weight:400;font-style:italic}@media print{.pt .n b:empty::before{content:""}}
 .pac{display:flex;flex-direction:column;gap:12px;padding:14px;border-radius:10px;background:var(--hi)}
 .pt .d{white-space:nowrap}
@@ -111,7 +112,7 @@ main{padding:28px max(3vw,16px) 48px;display:flex;flex-direction:column;align-it
 @page celand{size:A4 landscape;margin:0}
 .loc{display:grid;grid-template-columns:1fr 1fr;gap:6px}.loc label{display:flex;align-items:center;justify-content:center;gap:6px;min-height:42px;border:1px solid var(--line);border-radius:8px;background:var(--panel);cursor:pointer;font-size:15px}.loc label:has(input:checked){border-color:var(--teal);color:light-dark(#00777c,#7fe3e7);font-weight:600}.loc input{accent-color:var(--teal)}
 .doc small.tg{font-size:11px;color:var(--teal)}
-.bd:has(> p:only-child){min-height:120mm}
+.bd:has(> p:only-child){min-height:150mm}.ttl:empty{display:none}
 .ata{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}.ata .b{font-size:13px;min-height:40px;padding:0 4px}
 .bd .sol{margin-top:2mm}.bd .sol b{color:var(--slate)}.bd .sol ul{columns:2;margin:2mm 0 0;padding-left:5mm;line-height:1.8}
 .bd .kv{margin:1mm 0 5mm;line-height:1.7}.bd .kv b{font-weight:600;color:var(--slate)}.sheet.adm .pt .n{visibility:hidden}.sheet.adm .bd p{text-indent:12mm;line-height:1.75;margin-bottom:3mm}
@@ -177,7 +178,7 @@ select{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid
     </header>
     <h1 class="ttl" id="ttl"></h1>
     <div class="cevia" id="cevia">1ª via – Farmácia</div>
-    <div class="pt"><div class="n">Paciente: <b id="pnome" contenteditable="true" spellcheck="false" data-ph="clique para digitar o nome"></b></div><div class="d" id="pdata"></div></div>
+    <div class="pt"><div class="n">Paciente: <b id="pnome" contenteditable="true" spellcheck="false" data-ph="clique para digitar o nome"></b></div><div class="d" id="pdata" contenteditable="true" spellcheck="false"></div></div>
     <div class="bd" id="bd" contenteditable="true" spellcheck="true"></div>
     <footer class="ft">
       <div class="sg">Dr. Pedro Bergmann – Oncologia Clínica – CRM-RJ 52-99775-7 – RQE 58158</div>
@@ -648,8 +649,7 @@ DOCS.push(
 
 /* ---------- EM BRANCO (06/12/2026): escrever direto na folha ---------- */
 DOCS.push(
- {id:"branco-rx",cat:"receita",local:true,menu:["Em branco"],lista:"Receita em branco",titulo:"Receita",busca:"receita em branco livre receituário",rev:"06/12/2026",nota:"Clique na folha, abaixo da data, e escreva a receita.",corpo:[{p:"\u00a0"}]},
- {id:"branco-ex",cat:"exame",local:true,menu:["Em branco"],lista:"Pedido de exame em branco",titulo:"Solicitação de exame",busca:"pedido exame em branco imagem tomografia pet ressonância livre",rev:"06/12/2026",nota:"Clique na folha, depois de \"Indicação:\" e de \"Solicito:\", e escreva.",corpo:[{kv:[["Indicação","\u00a0"],["Solicito","\u00a0"]]}]});
+ {id:"branco",cat:"receita",local:true,menu:["Em branco"],lista:"Folha em branco",titulo:"",busca:"em branco receita pedido exame imagem tomografia pet ressonância livre receituário folha",rev:"07/12/2026",nota:"Clique na folha, abaixo do nome e da data, e escreva o que precisar (receita, indicação, solicito...).",corpo:[{p:"\u00a0"}]});
 
 /* ---------- EXAMES LABORATORIAIS (06/12/2026) ---------- */
 const LAB_GERAL=["Hemograma completo","Glicose","Ureia","Creatinina","Sódio","Potássio","Magnésio","Cálcio","TGO (AST)","TGP (ALT)","Fosfatase alcalina","Gama-GT","Bilirrubina total e frações"];
@@ -735,7 +735,8 @@ let atual=DOCS[0].id;
 try{const s=localStorage.getItem("pb-doc");if(s&&DOCS.some(d=>d.id===s))atual=s}catch(e){}
 const hoje=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 $("data").value=hoje();
-function dataExtenso(){const v=$("data").value;if(!v)return"";const[a,m,d]=v.split("-").map(Number);return"Rio de Janeiro, "+d+" de "+MESES[m-1]+" de "+a}
+let dataManual="";
+function dataExtenso(){if(dataManual)return dataManual;const v=$("data").value;if(!v)return"";const[a,m,d]=v.split("-").map(Number);return"Rio de Janeiro, "+d+" de "+MESES[m-1]+" de "+a}
 const SITIOS=["Mama","Gastrointestinal","Suporte"];
 function ordSit(ds){if(!ds.some(d=>d.sitio))return ds;let out=[];for(const st of SITIOS){const g=ds.filter(d=>(d.sitio||"Mama")===st);g.forEach((d,i)=>out.push(Object.assign({},d,{sub:i?"":st})))}return out}
 const abertos=new Set();
@@ -824,14 +825,16 @@ function admPainel(d){const el=$("admctl");if(!d.gera){el.hidden=true;admFeito="
 $("admctl").addEventListener("click",e=>{const b=e.target.closest("button[data-atalho]");if(!b)return;const c=ADM_CAMPOS[b.dataset.atalho];c.f(b.dataset.v);admFeito="";render()});
 $("admctl").addEventListener("input",e=>{const t=e.target,k=t.dataset.k;if(!k)return;
   if(t.dataset.one)admV[k]=t.checked;else if(t.type==="checkbox")admV[k]=[...$("admctl").querySelectorAll('input[type=checkbox][data-k="'+k+'"]:checked')].map(x=>x.value);else admV[k]=t.value;render()});
-function cab(){if(document.activeElement!==$("pnome"))$("pnome").textContent=$("nome").value.trim();$("pdata").textContent=dataExtenso();document.querySelectorAll("#sheet .ce-data").forEach(e=>e.textContent=dataExtenso());via2()}
+function cab(){if(document.activeElement!==$("pnome"))$("pnome").textContent=$("nome").value.trim();if(document.activeElement!==$("pdata"))$("pdata").textContent=dataExtenso();document.querySelectorAll("#sheet .ce-data").forEach(e=>e.textContent=dataExtenso());via2()}
 function aviso(t){const m=$("msg");m.textContent=t;m.classList.toggle("on",!!t)}
 $("list").addEventListener("click",e=>{const b=e.target.closest(".doc");if(!b)return;atual=b.dataset.id;try{localStorage.setItem("pb-doc",atual)}catch(x){}render()});
 $("q").addEventListener("input",lista);
 document.querySelectorAll('input[name=loc]').forEach(r=>{r.checked=r.value===LOCAL;r.addEventListener("change",()=>{LOCAL=r.value;try{localStorage.setItem("pb-local",LOCAL)}catch(e){}render()})});
 if(document.querySelector(".inca"))document.querySelector(".inca").addEventListener("click",e=>{const b=e.target.closest("button.doc");if(!b)return;atual=b.dataset.id;try{localStorage.setItem("pb-doc",atual)}catch(x){}render()});
 $("nome").addEventListener("input",()=>{if(DOCS.find(x=>x.id===atual).gera)render();else cab()});
-$("data").addEventListener("input",cab);
+$("data").addEventListener("input",()=>{dataManual="";cab()});
+$("pdata").addEventListener("input",()=>{dataManual=$("pdata").textContent.trim();document.querySelectorAll("#sheet .ce-data").forEach(e=>e.textContent=dataExtenso());setTimeout(via2,0)});
+$("pdata").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("pdata").blur()}});
 $("pnome").addEventListener("input",()=>{$("nome").value=$("pnome").textContent;});
 $("pnome").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("pnome").blur()}});
 const noFrame=(()=>{try{return window.self===window.top}catch(e){return false}})();
