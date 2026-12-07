@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="googlebot" content="noindex, nofollow">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -740,7 +742,7 @@ const abertos=new Set();
 const MENU_ORD=["Em branco","Orientações de quimioterapia","Receitas","Por esquema","Sintomáticos","Pedidos de exames","Administrativos","Gratuidade de transporte (INCA)","Mama","Gastrointestinal","Dor","Neuropatia","Náusea","Humor, sono e fogachos","Saúde óssea","Saúde vaginal"];
 function caminho(d){if(d.menu)return d.menu;const c=(CATS.find(x=>x.id===d.cat)||{}).nome;
   if(d.cat==="orient")return["Orientações de quimioterapia",d.sitio||"Mama"];if(d.cat==="receita")return["Receitas","Por esquema",d.sitio||"Mama"];return[c]}
-function btnDoc(d){if(d.href)return'<a class="doc" href="'+esc(d.href)+'" target="_blank" rel="noopener">'+esc(d.lista)+' <small class="tg">'+esc(d.tag)+'</small></a>';return'<button class="doc" type="button" data-id="'+esc(d.id)+'" aria-current="'+(d.id===atual)+'">'+esc((d.lista||d.titulo).replace(/^(Orientações|Receita) – /,"").replace(/^Declaração para /,"").replace(/^./,c=>c.toUpperCase()))+(d.tag?' <small class="tg">'+esc(d.tag)+'</small>':"")+(d.rascunho?' <small>rascunho</small>':"")+'</button>'}
+function btnDoc(d){if(d.href)return'<a class="doc" href="'+esc(d.href)+'" target="_blank" rel="noopener nofollow">'+esc(d.lista)+' <small class="tg">'+esc(d.tag)+'</small></a>';return'<button class="doc" type="button" data-id="'+esc(d.id)+'" aria-current="'+(d.id===atual)+'">'+esc((d.lista||d.titulo).replace(/^(Orientações|Receita) – /,"").replace(/^Declaração para /,"").replace(/^./,c=>c.toUpperCase()))+(d.tag?' <small class="tg">'+esc(d.tag)+'</small>':"")+(d.rascunho?' <small>rascunho</small>':"")+'</button>'}
 function lista(){
   const q=$("q").value.trim().toLowerCase();
   const raiz={f:new Map(),d:[],n:0};
