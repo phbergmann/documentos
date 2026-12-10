@@ -736,10 +736,10 @@ DOCS.push(
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const MESES=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
-/* Página só HC III (/hc3/; sem "INCA" no endereço, pedido do Pedro): <html data-modo="inca">. Sem timbre, sem seletor, só os documentos abaixo. */
+/* Página só HC III (drpedrobergmann.com.br/hc3/ no repo phbergmann.github.io, e cópia em documentos/hc3/; sem "INCA" no endereço, pedido do Pedro): <html data-modo="inca">. Sem timbre, sem seletor, só os documentos abaixo. */
 const SO_INCA=document.documentElement.dataset.modo==="inca",DOCKEY=SO_INCA?"pb-doc-inca":"pb-doc";
 if(SO_INCA){const M={"pdf-vale":["Gratuidade de transporte"],"pdf-riocard":["Gratuidade de transporte"],"ce-branco":["Receitas"],"inca-calcio":["Receitas"],"inca-dmo":["Pedidos de exames"],"inca-odonto":["Relatórios"]};
-  for(let i=DOCS.length-1;i>=0;i--){const d=DOCS[i];if(!M[d.id])DOCS.splice(i,1);else{d.menu=M[d.id];if(d.lista)d.lista=d.lista.replace(" – laudo pré-preenchido"," – laudo");d.tag=d.href?"PDF":d.tag;if(d.href)d.href="https://phbergmann.github.io/documentos/hc3/"+(d.id==="pdf-vale"?"vale-social":"riocard-especial")+".pdf"}}
+  for(let i=DOCS.length-1;i>=0;i--){const d=DOCS[i];if(!M[d.id])DOCS.splice(i,1);else{d.menu=M[d.id];if(d.lista)d.lista=d.lista.replace(" – laudo pré-preenchido"," – laudo");d.tag=d.href?"PDF":d.tag;if(d.href)d.href=(d.id==="pdf-vale"?"vale-social":"riocard-especial")+".pdf"}}
   DOCS.sort((a,b)=>Object.keys(M).indexOf(a.id)-Object.keys(M).indexOf(b.id))}
 let atual=SO_INCA?"ce-branco":DOCS[0].id;
 try{const s=localStorage.getItem(DOCKEY);if(s&&DOCS.some(d=>d.id===s))atual=s}catch(e){}
