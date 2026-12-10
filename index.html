@@ -25,6 +25,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Source Sans 3",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;overflow-x:clip}
 .app{display:grid;grid-template-columns:330px minmax(0,1fr);min-height:100vh}
 aside{background:var(--panel);border-right:1px solid var(--line);padding:22px 20px;display:flex;flex-direction:column;gap:18px}
+[hidden]{display:none!important}
 .brand{display:flex;align-items:center;gap:10px}
 .brand img{width:40px}
 .brand b{font:300 17px/1.1 Jost,"Gill Sans","Segoe UI",sans-serif;letter-spacing:.12em;color:var(--ink)}
@@ -695,6 +696,10 @@ for(const [k,nome,busca,item] of CE_MEDS)
   busca:busca+" receita controle especial branca duas vias",rev:"06/12/2026",campos:["cpf"],
   gera:v=>[{ce:{emit:v.local==="inca"?CE_INCA:CE_PRIV,nome:vv(v.nome,40),cpf:vv(v.cpf,16),via:"USO ORAL",itens:[item],
    presc:"Dr. Pedro Bergmann – CRM 52-99775-7 – RJ",word:!!v.word}}]});
+DOCS.push({id:"ce-branco",cat:"receita",local:true,ceDoc:true,titulo:"Receita de controle especial",lista:"Receita de controle especial em branco",tag:"2 vias",menu:["Em branco"],
+ busca:"em branco receita controle especial branca duas vias",rev:"10/12/2026",campos:["cpf"],nota:"Clique no quadro Prescrição e escreva o medicamento, a quantidade e a posologia; a 2ª via copia sozinha.",
+ gera:v=>[{ce:{emit:v.local==="inca"?CE_INCA:CE_PRIV,nome:vv(v.nome,40),cpf:vv(v.cpf,16),via:"USO ORAL",itens:[],
+  presc:"Dr. Pedro Bergmann – CRM 52-99775-7 – RJ",word:!!v.word}}]});
 /* Saúde vaginal (receitas comuns) */
 DOCS.push(
  {id:"rx-vagidrat",cat:"receita",local:true,titulo:"Receita",lista:"Hidratante vaginal (Vagidrat)",menu:["Receitas","Sintomáticos","Saúde vaginal"],busca:"vagidrat hidratante vaginal ressecamento atrofia dispareunia",rev:"06/12/2026",
@@ -731,15 +736,20 @@ DOCS.push(
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const MESES=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
-let atual=DOCS[0].id;
-try{const s=localStorage.getItem("pb-doc");if(s&&DOCS.some(d=>d.id===s))atual=s}catch(e){}
+/* Página só HC III (/hc3/; sem "INCA" no endereço, pedido do Pedro): <html data-modo="inca">. Sem timbre, sem seletor, só os documentos abaixo. */
+const SO_INCA=document.documentElement.dataset.modo==="inca",DOCKEY=SO_INCA?"pb-doc-inca":"pb-doc";
+if(SO_INCA){const M={"pdf-vale":["Gratuidade de transporte"],"pdf-riocard":["Gratuidade de transporte"],"ce-branco":["Receitas"],"inca-calcio":["Receitas"],"inca-dmo":["Pedidos de exames"],"inca-odonto":["Relatórios"]};
+  for(let i=DOCS.length-1;i>=0;i--){const d=DOCS[i];if(!M[d.id])DOCS.splice(i,1);else{d.menu=M[d.id];if(d.lista)d.lista=d.lista.replace(" – laudo pré-preenchido"," – laudo");d.tag=d.href?"PDF":d.tag;if(d.href)d.href="https://phbergmann.github.io/documentos/hc3/"+(d.id==="pdf-vale"?"vale-social":"riocard-especial")+".pdf"}}
+  DOCS.sort((a,b)=>Object.keys(M).indexOf(a.id)-Object.keys(M).indexOf(b.id))}
+let atual=SO_INCA?"ce-branco":DOCS[0].id;
+try{const s=localStorage.getItem(DOCKEY);if(s&&DOCS.some(d=>d.id===s))atual=s}catch(e){}
 const hoje=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 $("data").value=hoje();
 let dataManual="";
 function dataExtenso(){if(dataManual)return dataManual;const v=$("data").value;if(!v)return"";const[a,m,d]=v.split("-").map(Number);return"Rio de Janeiro, "+d+" de "+MESES[m-1]+" de "+a}
 const SITIOS=["Mama","Gastrointestinal","Suporte"];
 function ordSit(ds){if(!ds.some(d=>d.sitio))return ds;let out=[];for(const st of SITIOS){const g=ds.filter(d=>(d.sitio||"Mama")===st);g.forEach((d,i)=>out.push(Object.assign({},d,{sub:i?"":st})))}return out}
-const abertos=new Set();
+const abertos=new Set(SO_INCA?["Gratuidade de transporte","Receitas","Pedidos de exames","Relatórios"]:[]);
 const MENU_ORD=["Em branco","Orientações de quimioterapia","Receitas","Por esquema","Sintomáticos","Pedidos de exames","Administrativos","Gratuidade de transporte (INCA)","Mama","Gastrointestinal","Dor","Neuropatia","Náusea","Humor, sono e fogachos","Saúde óssea","Saúde vaginal"];
 function caminho(d){if(d.menu)return d.menu;const c=(CATS.find(x=>x.id===d.cat)||{}).nome;
   if(d.cat==="orient")return["Orientações de quimioterapia",d.sitio||"Mama"];if(d.cat==="receita")return["Receitas","Por esquema",d.sitio||"Mama"];return[c]}
@@ -762,7 +772,7 @@ function bloco(b){
   if(b.ce){const c=b.ce,kv=a=>a.map(x=>'<div class="cel"><span>'+esc(x[0])+':</span> '+esc(x[1])+'</div>').join(""),ln=l=>'<div class="cel"><span>'+esc(l)+':</span> <i></i></div>';
     return'<div class="cebox"><div class="cet">Identificação do emitente</div>'+kv(c.emit)+'</div>'+
     '<div class="cebox"><div class="cet">Identificação do paciente</div>'+kv([["Nome completo",c.nome],["CPF ou, se estrangeiro, passaporte nº",c.cpf]])+'</div>'+
-    '<div class="cepr"><div class="cet">Prescrição</div><div class="rxh">'+esc(c.via)+'</div>'+c.itens.map((x,i)=>'<div class="rxi"><div class="rxn"><b>'+(i+1)+') '+esc(x[0])+'</b><span></span><b>'+esc(x[1])+'</b></div><div class="rxp">'+esc(x[2])+'</div></div>').join("")+'</div>'+
+    '<div class="cepr"><div class="cet">Prescrição</div><div class="rxh">'+esc(c.via)+'</div>'+(c.itens.length?"":'<p class="ceb">\u00a0</p>')+c.itens.map((x,i)=>'<div class="rxi"><div class="rxn"><b>'+(i+1)+') '+esc(x[0])+'</b><span></span><b>'+esc(x[1])+'</b></div><div class="rxp">'+esc(x[2])+'</div></div>').join("")+'</div>'+
     '<div class="cesg"><div>Data: <span class="ce-data">'+esc(dataExtenso())+'</span></div><div class="cesl">'+esc(c.presc)+'<small>Identificação e assinatura do prescritor</small></div></div>'+
     '<div class="cebox"><div class="cet">Identificação do comprador</div>'+ln("Nome completo")+ln("CPF ou, se estrangeiro, passaporte nº")+ln("Endereço completo")+'<div class="ceg">'+ln("Cidade")+ln("UF")+ln("Telefone")+'</div></div>'}
   if(b.sol)return'<div class="sol"><b>Solicito:</b><ul>'+b.sol.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul></div>';
@@ -788,7 +798,7 @@ function render(){
   rxPainel(d);
   caber();
   $("rv").textContent=d.rascunho?"RASCUNHO – texto ainda não revisado":"Modelo revisado em "+d.rev;
-  $("mcat").textContent=(d.cat==="inca"?["INCA"]:caminho(d)).join(" · ")+(d.local?" · "+(LOCAL==="inca"?"versão INCA (sem timbre)":"versão consultório"):"");
+  $("mcat").textContent=(d.cat==="inca"?["INCA"]:caminho(d)).join(" · ")+(d.local&&!SO_INCA?" · "+(LOCAL==="inca"?"versão INCA (sem timbre)":"versão consultório"):"");
   $("mrev").textContent=d.rascunho?"Rascunho, aguardando sua revisão":"Última revisão do modelo: "+d.rev;
   aviso(LOCAL==="inca"&&!d.local?"Este modelo é do consultório: sai com seu timbre"+(d.cat==="orient"?" e os contatos do consultório":"")+", mesmo com INCA selecionado.":d.rascunho?"Rascunho escrito a partir do seu modelo, ainda não revisado. Os trechos em amarelo são textos novos (o amarelo não sai na impressão).":(d.aviso||d.nota||""));
   cab();lista();
@@ -812,6 +822,7 @@ function rxPainel(d){const el=$("rxctl");if(d.cat!=="receita"||!d.base){el.hidde
   el.innerHTML='<label class="f" for="rxm">Antieméticos (potencial emetogênico: '+esc(TIERN[t])+')</label><select id="rxm">'+Object.keys(MODOS).map(k=>'<option value="'+k+'"'+(k===m?" selected":"")+'>'+esc(MODOS[k])+'</option>').join("")+'</select>';
   $("rxm").onchange=e=>{rxModo[d.base]=e.target.value;render()};}
 let LOCAL="priv";try{LOCAL=localStorage.getItem("pb-local")||"priv"}catch(e){}
+if(SO_INCA){LOCAL="inca";document.querySelector(".loc").parentNode.remove();const br=document.querySelector(".brand");br.querySelector("img").remove();br.querySelector("span").textContent="Hospital do Câncer III";$("q").placeholder="ex.: Vale Social, cálcio, dentista";MENU_ORD.unshift("Gratuidade de transporte");MENU_ORD.push("Relatórios")}
 let admV={trat:[],labs:["Hemograma completo"]},admFeito="";
 function admPainel(d){const el=$("admctl");if(!d.gera){el.hidden=true;admFeito="";return}
   el.hidden=false;if(admFeito===d.id)return;admFeito=d.id;
@@ -827,10 +838,10 @@ $("admctl").addEventListener("input",e=>{const t=e.target,k=t.dataset.k;if(!k)re
   if(t.dataset.one)admV[k]=t.checked;else if(t.type==="checkbox")admV[k]=[...$("admctl").querySelectorAll('input[type=checkbox][data-k="'+k+'"]:checked')].map(x=>x.value);else admV[k]=t.value;render()});
 function cab(){if(document.activeElement!==$("pnome"))$("pnome").textContent=$("nome").value.trim();if(document.activeElement!==$("pdata"))$("pdata").textContent=dataExtenso();document.querySelectorAll("#sheet .ce-data").forEach(e=>e.textContent=dataExtenso());via2()}
 function aviso(t){const m=$("msg");m.textContent=t;m.classList.toggle("on",!!t)}
-$("list").addEventListener("click",e=>{const b=e.target.closest(".doc");if(!b)return;atual=b.dataset.id;try{localStorage.setItem("pb-doc",atual)}catch(x){}render()});
+$("list").addEventListener("click",e=>{const b=e.target.closest(".doc");if(!b)return;atual=b.dataset.id;try{localStorage.setItem(DOCKEY,atual)}catch(x){}render()});
 $("q").addEventListener("input",lista);
 document.querySelectorAll('input[name=loc]').forEach(r=>{r.checked=r.value===LOCAL;r.addEventListener("change",()=>{LOCAL=r.value;try{localStorage.setItem("pb-local",LOCAL)}catch(e){}render()})});
-if(document.querySelector(".inca"))document.querySelector(".inca").addEventListener("click",e=>{const b=e.target.closest("button.doc");if(!b)return;atual=b.dataset.id;try{localStorage.setItem("pb-doc",atual)}catch(x){}render()});
+if(document.querySelector(".inca"))document.querySelector(".inca").addEventListener("click",e=>{const b=e.target.closest("button.doc");if(!b)return;atual=b.dataset.id;try{localStorage.setItem(DOCKEY,atual)}catch(x){}render()});
 $("nome").addEventListener("input",()=>{if(DOCS.find(x=>x.id===atual).gera)render();else cab()});
 $("data").addEventListener("input",()=>{dataManual="";cab()});
 $("pdata").addEventListener("input",()=>{dataManual=$("pdata").textContent.trim();document.querySelectorAll("#sheet .ce-data").forEach(e=>e.textContent=dataExtenso());setTimeout(via2,0)});
